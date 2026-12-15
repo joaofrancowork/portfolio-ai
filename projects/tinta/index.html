@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tinta — João Franco</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4efe4;
+        color: #292b21;
+        font: 16px Arial;
+        letter-spacing: -0.03em;
+      }
+      main {
+        width: min(1120px, 91%);
+        margin: 3vh auto;
+      }
+      header,
+      footer,
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      h1 {
+        font: italic 600 clamp(56px, 9vw, 100px)/1 Georgia;
+        letter-spacing: -0.09em;
+        margin: 0 0 16px;
+      }
+      header p {
+        max-width: 225px;
+        line-height: 1.35;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 5%;
+        border-block: 1px solid;
+        padding: 26px 0;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.22;
+        object-fit: contain;
+        background: #e8dfce;
+      }
+      button {
+        color: inherit;
+        cursor: pointer;
+        background: none;
+        font: inherit;
+        letter-spacing: inherit;
+        border: 0;
+        padding: 0;
+      }
+      button:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      #pick,
+      .solid {
+        border: 1px solid;
+        border-radius: 30px;
+        padding: 12px 20px;
+      }
+      .solid {
+        background: #292b21;
+        color: white;
+      }
+      #photo {
+        position: relative;
+        align-self: center;
+      }
+      #next {
+        position: absolute;
+        bottom: 15px;
+        right: 15px;
+        color: #26271e;
+        background: #fff9ed;
+        border-radius: 40px;
+        padding: 12px 20px;
+      }
+      small,
+      footer,
+      output {
+        font: 12px monospace;
+        letter-spacing: 0.01em;
+      }
+      #swatches {
+        display: grid;
+        gap: 5px;
+        height: 304px;
+        margin: 17px 0;
+      }
+      #swatches button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 20px;
+        font: bold 17px monospace;
+        border-radius: 2px;
+      }
+      #swatches small {
+        font-weight: normal;
+      }
+      #range {
+        width: 37%;
+        accent-color: #272820;
+      }
+      nav {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 22px;
+      }
+      footer {
+        padding: 18px 0;
+      }
+      #count {
+        min-width: 1em;
+      }
+      @media (max-width: 750px) {
+        section {
+          display: block;
+          padding: 18px 0;
+        }
+        article {
+          margin-top: 22px;
+        }
+        header {
+          flex-wrap: wrap;
+          gap: 0;
+        }
+        header p {
+          order: 3;
+          max-width: none;
+          margin: 0 0 16px;
+        }
+        #swatches {
+          height: 250px;
+        }
+        body {
+          font-size: 14px;
+        }
+        nav button {
+          font-size: 13px;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+        #next {
+          bottom: 9px;
+          right: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Tinta.</h1>
+        <p id="subtitle"></p>
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          id="file"
+          hidden
+        /><button id="pick"></button>
+      </header>
+      <section>
+        <div id="photo">
+          <canvas width="1200" height="984"></canvas><button id="next"></button>
+        </div>
+        <article>
+          <div class="row">
+            <label for="range" id="label"></label
+            ><input id="range" type="range" min="3" max="8" value="5" /><output
+              id="count"
+            ></output>
+          </div>
+          <div id="swatches"></div>
+          <small role="status" id="status"></small>
+          <nav>
+            <button id="export" class="solid"></button
+            ><button id="css"></button>
+          </nav>
+        </article>
+      </section>
+      <footer>JOÃO FRANCO　 /　 TINTA <span>OKLab　 ×　 K-means</span></footer>
+    </main>
+    <script src="colors.js"></script>
+    <script src="studio.js"></script>
+  </body>
+</html>

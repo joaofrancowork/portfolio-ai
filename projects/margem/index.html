@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Margem — João Franco</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6d5de;
+        color: #421327;
+        font:
+          16px Georgia,
+          serif;
+      }
+      main {
+        width: min(1060px, 91%);
+        margin: 4vh auto;
+      }
+      header,
+      footer,
+      .line,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      h1 {
+        font: normal clamp(62px, 10vw, 112px)/1 Georgia;
+        margin: 0 0 18px;
+        letter-spacing: -0.085em;
+      }
+      h1 i {
+        color: #c82f51;
+      }
+      header p {
+        max-width: 205px;
+        font: italic 20px/1.2 Georgia;
+      }
+      button,
+      select {
+        cursor: pointer;
+        background: none;
+        color: inherit;
+        border: 0;
+        padding: 0;
+        font: inherit;
+      }
+      button:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      small,
+      .line,
+      footer,
+      nav,
+      label {
+        font: 12px monospace;
+        letter-spacing: 0.02em;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 58% auto;
+        border-block: 1.5px solid;
+      }
+      article {
+        padding: 22px 6% 34px 0;
+      }
+      #text,
+      textarea {
+        font: clamp(19px, 2vw, 24px)/1.53 Georgia;
+        letter-spacing: -0.023em;
+        display: block;
+        margin: 23px 0 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      textarea {
+        width: 100%;
+        padding: 14px;
+        min-height: 330px;
+        background: #fff2f5;
+        border: 1px solid;
+        color: inherit;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      mark {
+        color: inherit;
+        background: #fcf58a;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
+      }
+      aside {
+        background: #59122f;
+        color: #ffedf1;
+        padding: 26px 8%;
+        display: flex;
+        flex-direction: column;
+      }
+      aside select {
+        background: #59122f;
+        border-bottom: 1px solid #efa4b8;
+      }
+      #summary {
+        font: italic 23px/1.35 Georgia;
+        letter-spacing: -0.025em;
+        overflow-wrap: anywhere;
+        margin: 22px 0;
+      }
+      nav {
+        margin-top: auto;
+        flex-wrap: wrap;
+      }
+      #edit,
+      nav button {
+        padding: 8px 14px;
+        border: 1px solid;
+        border-radius: 20px;
+      }
+      footer {
+        padding: 22px 0;
+      }
+      details {
+        margin: 0 0 28px;
+        border-top: 1px solid #b37289;
+        padding-top: 12px;
+        font: 13px/1.6 monospace;
+        color: #f6d5de;
+      }
+      summary {
+        cursor: pointer;
+      }
+      #status {
+        font: 12px monospace;
+      }
+      @media (max-width: 720px) {
+        section {
+          display: block;
+        }
+        article {
+          padding: 17px 0;
+        }
+        aside {
+          padding: 20px;
+        }
+        header {
+          display: block;
+        }
+        header p {
+          font-size: 17px;
+          max-width: none;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+        #summary {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Margem<i>✳</i></h1>
+        <p id="subtitle"></p>
+      </header>
+      <section>
+        <article>
+          <div class="line">
+            <small id="stats"></small><button id="edit"></button>
+          </div>
+          <div id="text"></div>
+          <textarea
+            hidden
+            maxlength="30000"
+            aria-label="Texto / Text"
+          ></textarea>
+        </article>
+        <aside>
+          <div class="line">
+            <label for="number" id="label"></label
+            ><select id="number"></select>
+          </div>
+          <div id="summary"></div>
+          <details>
+            <summary id="why"></summary>
+            <div id="explain"></div>
+          </details>
+          <p role="status" id="status"></p>
+          <nav>
+            <button id="copy"></button><button id="save">↓ TXT</button
+            ><button id="reset"></button>
+          </nav>
+        </aside>
+      </section>
+      <footer>JOÃO FRANCO　 /　 MARGEM <span>TF-IDF　×　TEXTRANK</span></footer>
+    </main>
+    <script src="rank.js"></script>
+    <script src="editor.js"></script>
+  </body>
+</html>

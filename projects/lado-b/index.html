@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lado B — João Franco</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #191714;
+        color: #181917;
+        font: 13px monospace;
+      }
+      main {
+        width: min(1010px, 94%);
+        margin: 5vh auto;
+        background: #dedbce;
+        border: 1px solid #eeece2;
+        box-shadow:
+          0 6px #9a978b,
+          0 16px 70px black;
+        padding: 3%;
+        border-radius: 14px;
+      }
+      header,
+      footer,
+      .line,
+      section,
+      .modes,
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      h1 {
+        font: 1000 clamp(40px, 7vw, 85px)/0.93 Arial;
+        letter-spacing: -0.09em;
+        margin: 0;
+      }
+      h1 i {
+        font-style: normal;
+        background: #ff5324;
+        display: inline-block;
+        padding: 0 0.13em 0 0.06em;
+        transform: skew(-8deg);
+      }
+      header p {
+        max-width: 250px;
+        font: 16px/1.25 Arial;
+        letter-spacing: -0.025em;
+      }
+      button {
+        color: inherit;
+        cursor: pointer;
+        background: none;
+        font: inherit;
+        border: 0;
+      }
+      button:hover {
+        opacity: 0.82;
+      }
+      button:focus-visible {
+        outline: 3px solid #2676cf;
+      }
+      section {
+        margin: 26px 0 18px;
+        align-items: stretch;
+      }
+      .deck {
+        width: 58%;
+        color: #ff633b;
+        background: #141813;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: inset 0 3px 8px #0009;
+      }
+      #name {
+        font: 600 clamp(22px, 3vw, 34px) Arial;
+        letter-spacing: -0.055em;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 78%;
+      }
+      canvas {
+        width: 100%;
+        height: 130px;
+        margin: 18px 0;
+        display: block;
+      }
+      .controls button,
+      #add {
+        padding: 10px 14px;
+        border: 1px solid;
+        border-radius: 4px;
+        text-transform: uppercase;
+      }
+      #play,
+      #add {
+        background: #ff5424;
+        color: #161714;
+        border-color: transparent;
+        font-weight: bold;
+      }
+      aside {
+        flex: 1;
+        padding: 8px;
+        min-width: 0;
+      }
+      .modes {
+        gap: 4px;
+        margin: 10px 0 14px;
+      }
+      .modes button {
+        flex: 1;
+        padding: 8px 0;
+        border: 1px solid #222;
+      }
+      [aria-pressed="true"] {
+        background: #222;
+        color: #fff;
+      }
+      #matches button {
+        display: grid;
+        grid-template-columns: 47% auto 38px;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        text-align: left;
+        border-top: 1px solid #aaa79c;
+        height: 43px;
+      }
+      #matches span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      meter {
+        width: 100%;
+        height: 19px;
+        appearance: none;
+      }
+      meter::-webkit-meter-bar {
+        background: #b4b1a6;
+        border: 0;
+        border-radius: 0;
+      }
+      meter::-webkit-meter-optimum-value {
+        background: #ff5424;
+      }
+      #pads {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 10px;
+      }
+      #pads button {
+        min-width: 0;
+        text-align: left;
+        background: #33342e;
+        border-radius: 5px;
+        color: #edebdf;
+        box-shadow: 0 4px #111;
+        border-top: 2px solid #5b5c55;
+        padding: 12px;
+        line-height: 2;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      #pads b {
+        display: block;
+        color: #ff8259;
+        font-size: 12px;
+      }
+      #pads button[aria-pressed="true"] {
+        background: #ff5527;
+        color: #161714;
+        box-shadow: 0 4px #992308;
+        border-color: #ff8c63;
+      }
+      #pads button[aria-pressed="true"] b {
+        color: #161714;
+      }
+      footer {
+        margin-top: 24px;
+        color: #44443d;
+        font-size: 11px;
+      }
+      @media (max-width: 740px) {
+        main {
+          margin: 14px auto;
+          padding: 16px;
+        }
+        header {
+          flex-wrap: wrap;
+        }
+        header p {
+          order: 3;
+          max-width: none;
+          margin: 0;
+        }
+        section {
+          display: block;
+          margin: 14px 0;
+        }
+        .deck {
+          width: 100%;
+          padding: 14px;
+        }
+        aside {
+          padding: 22px 0 0;
+        }
+        #pads {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        canvas {
+          height: 92px;
+        }
+        #matches button {
+          height: 32px;
+        }
+        .controls button {
+          padding: 8px;
+        }
+        #pads button {
+          padding: 7px;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Lado <i>B</i></h1>
+        <p id="subtitle"></p>
+        <button id="add"></button
+        ><input id="audio" type="file" accept="audio/*" hidden multiple />
+      </header>
+      <section>
+        <div class="deck">
+          <div class="line">
+            <span id="name"></span><span id="duration"></span>
+          </div>
+          <canvas width="930" height="250"></canvas>
+          <div class="controls">
+            <button id="play"></button
+            ><button id="loop" aria-pressed="false">↻ LOOP</button
+            ><button id="save">↓ WAV</button>
+          </div>
+        </div>
+        <aside>
+          <div class="line"><b id="nearest"></b><span>K = 4</span></div>
+          <div class="modes">
+            <button aria-pressed="true">Mix</button><button></button
+            ><button></button>
+          </div>
+          <div id="matches"></div>
+        </aside>
+      </section>
+      <div id="pads"></div>
+      <footer>
+        <span>JOÃO FRANCO　/　LADO B</span
+        ><span id="status" role="status"></span>
+      </footer>
+    </main>
+    <script src="audio.js"></script>
+    <script src="deck.js"></script>
+  </body>
+</html>

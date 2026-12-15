@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>João Franco — AI Engineer & Co-founder at ELEVA</title>
+    <meta
+      name="description"
+      content="João Franco, AI Engineer e cofundador da ELEVA em Lisboa. Agentes de voz, WhatsApp, automação em Python, software e design de produto."
+    />
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="knot.js"></script>
+    <script defer src="lab.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body id="top">
+    <div id="pointer" aria-hidden="true"></div>
+    <div id="peek" aria-hidden="true"><img src="assets/joao.jpg" alt="" /></div>
+    <main>
+      <header class="wrap">
+        <div class="head">
+          <button id="motion" aria-label="Animação / Animation">
+            <canvas width="250" height="250"></canvas></button
+          ><button id="lang" aria-label="Idioma / Language">
+            <span>PT</span> / <span>EN</span>
+          </button>
+        </div>
+        <h1
+          data-en="I’m João Franco, an <em>AI Engineer</em> and co-founder of <a href='https://eleva-ai.pt'>ELEVA</a>, based in <em>Lisbon.</em>"
+        >
+          Sou o João Franco, <em>AI Engineer</em> e cofundador da
+          <a href="https://eleva-ai.pt">ELEVA</a>, em <em>Lisboa.</em>
+        </h1>
+        <div class="links">
+          <div class="social"></div>
+          <a class="cv" download
+            ><span>CV</span><img src="assets/download.svg" alt=""
+          /></a>
+        </div>
+        <p
+          data-en="I started out in graphic design, then moved into UX/UI and <b>AI engineering</b>. Today I design interfaces and build the software behind them, from voice agents to WhatsApp assistants."
+        >
+          Comecei em design gráfico, passei pelo UX/UI e especializei-me em
+          <b>engenharia de IA</b>. Hoje desenho interfaces e desenvolvo o
+          software por trás delas, desde agentes de voz a assistentes de
+          WhatsApp.
+        </p>
+        <p
+          data-en="At <a href='#eleva'>ELEVA</a>, I built our booking system and <a href='#voice'>14 voice agents</a>, eight of them for dental clinics. I’m now building software that helps property managers track repairs, manage accounts and keep residents informed."
+        >
+          Na <a href="#eleva">ELEVA</a>, desenvolvi o nosso sistema de marcações
+          e <a href="#voice">14 agentes de voz</a>, oito deles para clínicas
+          dentárias. Neste momento, estou a desenvolver software para ajudar
+          gestoras de condomínios a acompanhar avarias, gerir contas e manter os
+          moradores informados.
+        </p>
+        <p
+          data-en="I’m a big fan of Claude. I completed every course in my <a href='#claude'>Claude Academy learning path</a>, from the API to building and evaluating agents."
+        >
+          Sou apaixonado pelo Claude e concluí todos os cursos do meu percurso
+          na <a href="#claude">Claude Academy</a>, da utilização da API à
+          criação e avaliação de agentes.
+        </p>
+        <p
+          data-en="I also love football. By half-time I’ve usually changed the formation and signed two midfielders. All from the comfort of my sofa. :)"
+        >
+          Também sou apaixonado por futebol. Ao intervalo, normalmente já mudei
+          a tática e contratei dois médios. Tudo sem sair do sofá. :)
+        </p>
+        <p
+          class="stacklink"
+          data-en="<b>Tools I use.</b> <a href='#skills'>Full stack</a> and <a href='#about'>experience</a>."
+        >
+          <b>Ferramentas que uso.</b> Ver <a href="#skills">stack</a> e
+          <a href="#about">percurso</a>.
+        </p>
+        <div class="strip"><div id="logos"></div></div>
+      </header>
+      <section id="play">
+        <h2 class="wrap" data-en="Things I’ve made">Projetos pessoais</h2>
+        <div class="wide" id="tools"></div>
+      </section>
+      <section id="work">
+        <h2 class="wrap labTitle">
+          <span data-en="Open-source projects">Projetos de código aberto</span
+          ><a href="https://github.com/joaofrancowork">GitHub ↗</a>
+        </h2>
+        <div id="labs" class="wide"></div>
+      </section>
+      <section id="products">
+        <h2 class="wrap" data-en="Products and tools at ELEVA">
+          Produtos e ferramentas da ELEVA
+        </h2>
+        <article id="eleva">
+          <button id="brandView" aria-label="ELEVA · Galeria / Gallery">
+            <img src="assets/live0.webp" alt="eleva-ai.pt" />
+          </button>
+          <div>
+            <img class="brandMark" src="assets/eleva.svg" alt="ELEVA" />
+            <p
+              data-en="I designed and built the site in Astro, in Portuguese and English. The same character appears on the homepage and in our social posts."
+            >
+              Desenhei e programei o site em Astro, em português e inglês. A
+              mesma personagem aparece na página inicial e nas publicações da
+              marca.
+            </p>
+            <p
+              data-en="The booking button connects to our calendar. Visitors choose a time without leaving the site."
+            >
+              Liguei o botão de diagnóstico à nossa agenda. Quem visita o site
+              pode escolher uma hora sem sair da página.
+            </p>
+            <button id="brandGallery" data-en="Explore the brand and website →">
+              Ver marca e site →
+            </button>
+            <a href="https://eleva-ai.pt/" target="_blank" rel="noopener"
+              >eleva-ai.pt ↗</a
+            >
+          </div>
+        </article>
+        <div class="wide" id="projects"></div>
+      </section>
+      <section id="design">
+        <h2 class="wrap" data-en="Design archive">Arquivo de design</h2>
+        <div class="wide" id="archive"></div>
+      </section>
+      <section class="wrap" id="skills">
+        <h2 data-en="Technical skills">Competências técnicas</h2>
+        <div id="stack"></div>
+      </section>
+      <section class="wrap" id="claude">
+        <h2>
+          <img src="assets/claude.svg" alt="" />Claude Academy
+          <small data-en="Nov 2026">Nov 2026</small>
+        </h2>
+        <p
+          data-en="<b>Building with the Claude API</b> was my favourite course. It showed me how to connect Claude to tools and let it work with the software a team already uses."
+        >
+          O curso que mais me marcou foi o <b>Building with the Claude API</b>.
+          Foi aí que aprendi a ligar o Claude a ferramentas e a integrá-lo no
+          software que as equipas já usam.
+        </p>
+        <div class="credentials">
+          <a
+            href="https://academy.claude.com/verify/2110ead3c63a49c30e8b23d3eea8dcb8"
+            target="_blank"
+            rel="noopener"
+            >Building with the Claude API<span aria-hidden="true">↗</span></a
+          ><a
+            href="https://academy.claude.com/verify/a3d0d00afa1d453616beda8d7be1d9d4"
+            target="_blank"
+            rel="noopener"
+            >Claude Code in Action<span aria-hidden="true">↗</span></a
+          ><a
+            href="https://academy.claude.com/verify/79f3995c836207fbd152102e6ee446d5"
+            target="_blank"
+            rel="noopener"
+            >Claude on Google Cloud<span aria-hidden="true">↗</span></a
+          ><a
+            href="https://academy.claude.com/verify/a47b8eac68ee29315270d7d8b127d78a"
+            target="_blank"
+            rel="noopener"
+            >Introduction to Claude Cowork<span aria-hidden="true">↗</span></a
+          ><a
+            href="https://academy.claude.com/verify/5d35c9d758b66db7a08eecca7ce09dcb"
+            target="_blank"
+            rel="noopener"
+            >AI Capabilities and Limitations<span aria-hidden="true">↗</span></a
+          ><a
+            href="https://academy.claude.com/verify/0b56daa578af65a9f5fc28d69a0347a5"
+            target="_blank"
+            rel="noopener"
+            >AI Fluency for Small Businesses<span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <a
+          href="https://www.linkedin.com/feed/update/urn:li:activity:7529214978998837248/"
+          target="_blank"
+          rel="noopener"
+          data-en="My full learning path on LinkedIn ↗"
+          >O meu percurso completo no LinkedIn ↗</a
+        >
+      </section>
+      <section class="wrap" id="about">
+        <h2 data-en="Experience & education">Percurso e formação</h2>
+        <div class="bio">
+          <img loading="lazy" src="assets/joao.jpg" alt="João Franco" />
+          <article id="profile"></article>
+        </div>
+        <div id="journey"></div>
+      </section>
+    </main>
+    <footer class="wrap" id="contact">
+      <a class="email" href="mailto:joaofrancowork@gmail.com"
+        >joaofrancowork@gmail.com <img src="assets/arrow-up-right.svg" alt=""
+      /></a>
+      <div class="social"></div>
+      <div class="end">
+        João Franco © 2026<a href="#top" data-en="Back to top ↑"
+          >Voltar ao topo ↑</a
+        >
+      </div>
+    </footer>
+    <dialog>
+      <button class="close" aria-label="Fechar / Close">
+        <img alt="" src="assets/x.svg" />
+      </button>
+      <article id="detail"></article>
+    </dialog>
+  </body>
+</html>
