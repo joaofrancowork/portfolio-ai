@@ -604,7 +604,7 @@ footer .social {
   top: 23%;
   color: #162022;
   text-align: center;
-  font: 400 clamp(21px, 3.5vw, 50px)/1.15 "Iowan Old Style", Georgia, serif;
+  font: 400 clamp(18px, 2.85vw, 40px)/1.2 "Iowan Old Style", Georgia, serif;
   letter-spacing: -0.03em;
 }
 .farewell p > * {
@@ -617,6 +617,9 @@ footer .social {
   }
   .farewell img {
     object-position: center 84%;
+  }
+  .farewell p {
+    font-size: clamp(18px, 5vw, 22px);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
