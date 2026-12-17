@@ -550,21 +550,33 @@ footer .social {
   border-top: 1px solid var(--line);
   padding-top: 24px;
 }
+.page-panel {
+  position: relative;
+  z-index: 1;
+  background: #101010;
+  margin-inline: var(--reveal-inset, 0px);
+  border-radius: 0 0 var(--reveal-radius, 0px) var(--reveal-radius, 0px);
+}
 .farewell {
+  --scene-height: clamp(330px, min(54vw, 82svh), 760px);
+  --scene-gutter: clamp(6px, 1.4vw, 22px);
+  height: calc(var(--scene-height) + 8px);
+}
+.farewell-scene {
   position: relative;
   isolation: isolate;
+  height: var(--scene-height);
+  margin-inline: var(--scene-gutter);
   display: grid;
   justify-items: center;
   align-items: start;
-  min-height: clamp(330px, 52vw, 680px);
-  margin: 0 clamp(6px, 1.4vw, 22px) 8px;
   overflow: hidden;
   border-radius: 16px;
   background: #8aa8bf;
 }
 .farewell img,
-.farewell::before,
-.farewell::after {
+.farewell-scene::before,
+.farewell-scene::after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -574,31 +586,60 @@ footer .social {
 .farewell img {
   object-fit: cover;
   object-position: center 77%;
-  filter: saturate(0.83) contrast(0.94) brightness(1.07);
+  filter: saturate(0.83) contrast(0.94) brightness(1.07) blur(var(--scene-blur, 0px));
 }
-.farewell::before {
+.farewell-scene::before {
   content: "";
   background: linear-gradient(180deg, #dde9ef55, transparent 56%);
 }
-.farewell::after {
+.farewell-scene::after {
   content: "";
   background-image: url("assets/farewell-grain.png");
   opacity: 0.14;
   mix-blend-mode: soft-light;
 }
 .farewell p {
-  margin: clamp(66px, 12vw, 180px) 12px 0;
+  margin: 0 12px;
+  position: relative;
+  top: 23%;
   color: #162022;
   text-align: center;
-  font: 400 clamp(23px, 3.2vw, 44px)/1.15 Lora, Georgia, serif;
+  font: 400 clamp(23px, 4vw, 58px)/1.15 "Iowan Old Style", Georgia, serif;
   letter-spacing: -0.03em;
+}
+.farewell p > * {
+  display: block;
+  color: inherit;
 }
 @media (max-width: 480px) {
   .farewell {
-    min-height: 360px;
+    --scene-height: clamp(310px, 65svh, 460px);
   }
   .farewell img {
     object-position: center 84%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-reveal .farewell-scene {
+    position: fixed;
+    inset: auto var(--scene-gutter) 8px;
+    margin: 0;
+  }
+  .scroll-reveal .farewell:not(.farewell-visible) p {
+    opacity: 0;
+  }
+  .scroll-reveal .farewell-visible p > *,
+  .scroll-reveal header h1,
+  .scroll-reveal header .links {
+    animation: emerge 700ms cubic-bezier(.2,.65,.3,1) both;
+  }
+  .scroll-reveal .farewell-visible em,
+  .scroll-reveal header .links {
+    animation-delay: 105ms;
+  }
+  @keyframes emerge {
+    from { opacity: 0; filter: blur(5px); transform: translateY(7px); }
+    to { opacity: 1; filter: blur(0); transform: translateY(0); }
   }
 }
 dialog h2 {

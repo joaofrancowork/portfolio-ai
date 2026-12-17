@@ -13,14 +13,16 @@
     <link rel="icon" href="favicon-32x32.png?v=3" type="image/png" sizes="32x32" />
     <link rel="icon" href="favicon-192x192.png?v=3" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=3" />
-    <link rel="stylesheet" href="style.css?v=mare" />
+    <link rel="stylesheet" href="style.css?v=reveal" />
     <script defer src="mare.js"></script>
+    <script defer src="scroll-reveal.js"></script>
     <script defer src="lab.js"></script>
     <script defer src="app.js"></script>
   </head>
   <body id="top">
     <div id="pointer" aria-hidden="true"></div>
     <div id="peek" aria-hidden="true"><img src="assets/joao.jpg" alt="" /></div>
+    <div class="page-panel">
     <main>
       <header class="wrap">
         <div class="head">
@@ -206,14 +208,15 @@
         >
       </div>
     </footer>
+    </div>
     <div class="farewell">
-      <img
-        src="assets/phi-phi.webp?v=upright"
-        alt=""
-        loading="lazy"
-        decoding="async"
-      />
-      <p lang="en">Thanks for stopping by.<br /><em>See you out there ;)</em></p>
+      <div class="farewell-scene">
+        <img src="assets/phi-phi-upright.webp" alt="" loading="lazy" decoding="async" />
+        <p lang="en">
+          <span>Thanks for stopping by.</span>
+          <em>See you out there ;)</em>
+        </p>
+      </div>
     </div>
     <dialog>
       <button class="close" aria-label="Fechar / Close">
