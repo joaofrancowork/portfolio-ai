@@ -348,6 +348,8 @@ function show(html) {
   document.body.style.overflow = "hidden";
 }
 dlg.onclose = () => {
+  dlg.classList.remove("case");
+  if (caseOf(location.hash)) history.replaceState(null, "", location.pathname);
   all("audio").forEach((a) => a.pause());
   document.body.style.overflow = "";
 };
@@ -427,6 +429,7 @@ function render() {
     el.innerHTML = en ? el.dataset.en : el.dataset.pt;
   });
   buildLab();
+  buildWork();
   $(".cv").href =
     "assets/CV_JoaoPedroFranco_UXUI_AI_Engineer_" + tr("PT", "EN") + ".pdf";
   $(".cv").download =
@@ -474,7 +477,7 @@ function render() {
     ],
     [
       "Full stack",
-      "React, FastAPI, Supabase, Cloudflare Workers, Docker, Git, GitHub, Vitest",
+      "React, Node.js, FastAPI, PostgreSQL, Supabase, Cloudflare Workers, Docker, GitHub Actions, Vitest, Playwright, pytest",
     ],
     [
       tr("Design de produto", "Product design"),
@@ -538,3 +541,4 @@ $("#lang").onclick = () => {
   render();
 };
 render();
+openFromAddress();

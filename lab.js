@@ -541,7 +541,7 @@ document.addEventListener("DOMContentLoaded", () => {
     dot.hidden = false;
     const label = !el
       ? ""
-      : el.matches(".study,.project,.piece,#brandView,.tryTool")
+      : el.matches(".study,.project,.piece,#brandView,.tryTool,.caseCard")
         ? tr("Abrir ↗", "Open ↗")
         : el.matches(".cv")
           ? "CV ↓"

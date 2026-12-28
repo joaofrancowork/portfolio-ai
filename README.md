@@ -2,6 +2,10 @@
 
 Bilingual portfolio in Portuguese and English. Open `index.html` directly or run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root. No build step or API key is needed.
 
+## Featured work
+
+`work.js` holds the four featured projects, their case studies in both languages and the services block. Each case study has its own address, for example `/#acerto`. The products live in their own repositories: [acerto](https://github.com/joaofrancowork/acerto), [crivo](https://github.com/joaofrancowork/crivo), [ronda](https://github.com/joaofrancowork/ronda) and [intervalo](https://github.com/joaofrancowork/intervalo). Screenshots are in `assets/work/`.
+
 ## Interactive projects
 
 Each directory is a standalone static application. Its README covers the method, limitations and tests.
