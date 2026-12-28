@@ -49,6 +49,7 @@ function cases() {
       ),
       design: [
         "UX/UI",
+        "Figma",
         tr("App web", "Web app"),
         tr("Telemóvel", "Mobile"),
         tr("Gráfico em cascata", "Waterfall chart"),
@@ -189,6 +190,7 @@ function cases() {
       ),
       design: [
         "UX/UI",
+        "Figma",
         tr("App web", "Web app"),
         tr("Telemóvel", "Mobile"),
         tr("Tema de dia e de noite", "Day and night themes"),
