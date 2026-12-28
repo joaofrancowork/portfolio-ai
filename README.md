@@ -1,4 +1,4 @@
-# João Franco · Full-Stack & AI Engineering, UX/UI Design
+# João Franco · Service Design & AI Engineering
 
 Bilingual portfolio in Portuguese and English. Open `index.html` directly or run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root. No build step or API key is needed.
 

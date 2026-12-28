@@ -7,6 +7,7 @@
   };
   const COLUMN = 610;
   const TAU = Math.PI * 2;
+  const compact = matchMedia("(max-width: 1099px)"); // igual ao style.css
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const panel = document.querySelector(".page-panel");
   const layer = document.createElement("div");
@@ -16,11 +17,13 @@
   const glow = { x: 0, y: 0 };
   const images = {};
   let W, H, pitch, wide;
+  let faces = [];
   let dots = [];
   let heat = new Float32Array(0);
   let visible = true;
   let frame = 0;
   let last = 0;
+  let began = 0;
 
   layer.id = "lantern";
   layer.setAttribute("aria-hidden", "true");
@@ -32,12 +35,12 @@
 
   // Atrás da coluna de texto os pontos ficam mais discretos, para se ler sempre bem.
   function dim(x) {
-    const floor = wide ? 0.13 : 0.24;
-    const half = Math.min(COLUMN, W * 0.89) / 2 + 14;
-    return floor + (1 - floor) * smooth((Math.abs(x - W / 2) - half) / 60);
+    if (!wide) return 1;
+    return 0.13 + 0.87 * smooth((Math.abs(x - W / 2) - COLUMN / 2 - 14) / 60);
   }
 
-  function place(image, width, centre, top, fadeBottom) {
+  // bottom: linha onde o retrato se desfaz no preto
+  function place(image, width, centre, top, bottom, soft) {
     const cols = Math.max(1, Math.round(width / pitch));
     const rows = Math.round((cols * image.height) / image.width);
     const grid = document.createElement("canvas");
@@ -50,58 +53,83 @@
     for (let row = 0; row < rows; row++) {
       const y = top + (row + 0.5) * pitch;
       if (y > H + pitch) break;
-      const fade = fadeBottom ? 1 - smooth((row / rows - 0.86) / 0.13) : 1;
+      const fade = smooth((bottom - y) / soft);
       for (let col = 0; col < cols; col++) {
         const i = (row * cols + col) * 4;
         const [r, gr, b, a] = data.subarray(i, i + 4);
         const luma = (0.3 * r + 0.59 * gr + 0.11 * b) / 255;
-        const tone = clamp((luma - 0.12) * 1.25) ** 0.85 * (a / 255) * fade;
+        const tone = clamp((luma - (wide ? 0.12 : 0.06)) * 1.25) ** (wide ? 0.85 : 0.6) * (a / 255) * fade;
         if (tone <= 0.03) continue;
         const x = centre - width / 2 + (col + 0.5) * pitch;
-        const [R, G, B] = [r, gr, b].map((c) => Math.min(255, Math.round(c * 1.22)));
+        // Em pontos pequenos o cabelo e a barba precisam de mais luz para se verem no preto
+        const boost = wide ? 1.22 : 1.2 + 0.75 * smooth((0.45 - luma) / 0.3);
+        const [R, G, B] = [r, gr, b].map((c) => Math.min(255, Math.round(c * boost)));
         dots.push({ x, y, size: pitch * (0.14 + 0.42 * tone), color: `rgb(${R},${G},${B})`, alpha: dim(x) });
       }
     }
   }
 
   function layout() {
-    W = panel.clientWidth;
-    H = innerHeight;
-    const ratio = Math.min(devicePixelRatio || 1, 2);
+    W = canvas.clientWidth;
+    H = canvas.clientHeight;
+    wide = !compact.matches;
+    const ratio = Math.min(devicePixelRatio || 1, wide ? 2 : 3);
     canvas.width = Math.round(W * ratio);
     canvas.height = Math.round(H * ratio);
     pen.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const margin = (W - COLUMN) / 2;
-    wide = margin > 190;
-    pitch = wide ? 8 : 6.5;
     dots = [];
     if (wide) {
-      const width = Math.min(margin * 1.45, H * 0.8);
-      place(images.bust, width, W - margin * 0.5, H - width * 1.36);
-      place(images.three, Math.min(margin * 0.98, H * 0.62), margin * 0.47, H * 0.07, true);
+      // Um retrato em cada margem do texto
+      const margin = (W - COLUMN) / 2;
+      const bust = Math.min(margin * 1.45, H * 0.8);
+      const three = Math.min(margin * 0.98, H * 0.62);
+      const top = Math.min(H - bust * 1.36, H * 0.34);
+      const end = top + bust * 1.36;
+      pitch = clamp(margin / 48, 5, 8);
+      place(images.bust, bust, W - margin * 0.5, top, end < H - 1 ? end : Infinity, 90);
+      place(images.three, three, margin * 0.47, H * 0.07, H * 0.07 + three * 1.02, three * 0.14);
+      faces = [
+        { x: W - margin * 0.5, y: top + bust * 0.42 },
+        { x: margin * 0.47, y: H * 0.07 + three * 0.55 },
+      ];
     } else {
-      place(images.bust, Math.min(W * 1.2, H * 0.72), W / 2, H * 0.06);
+      // Os dois lado a lado, num espaço só deles por cima do título
+      const column = Math.min(COLUMN, W * 0.89);
+      const left = (W - column) / 2;
+      const head = Math.min(column * 0.41, (H - 70) * 0.86);
+      const top = 52;
+      pitch = clamp(head / 38, 3.4, 5.5);
+      place(images.three, head / 0.81, left + head * 0.52, top, H - 6, 34);
+      place(images.bust, head / 0.61, left + column - head * 0.62, top, H - 6, 44);
+      faces = [
+        { x: left + column - head * 0.62, y: top + head * 0.62 },
+        { x: left + head * 0.52, y: top + head * 0.62 },
+      ];
     }
     heat = new Float32Array(dots.length);
   }
 
   function paint(now, delta, still) {
     const following = now - pointer.at < 2600;
-    const drift = now / 2700;
-    const x = following ? pointer.x : W / 2 + Math.sin(drift) * W * 0.4;
-    const y = following ? pointer.y : H * 0.45 + Math.sin(drift * 1.63) * H * 0.28;
+    // Sem rato (ou com ele parado), a luz passeia sozinha entre os dois retratos
+    const turn = smooth(0.5 - 0.95 * Math.cos((now - began) / 1500));
+    const sway = wide ? 70 : 22;
+    const x = following ? pointer.x : faces[0].x + (faces[1].x - faces[0].x) * turn + Math.sin(now / 830) * sway;
+    const y = following ? pointer.y : faces[0].y + (faces[1].y - faces[0].y) * turn + Math.cos(now / 1130) * sway;
     const ease = 1 - Math.exp(-delta / (following ? 70 : 420));
     glow.x += (x - glow.x) * ease;
     glow.y += (y - glow.y) * ease;
-    const radius = (wide ? 200 : 130) * (1 + 0.05 * Math.sin(now / 700));
-    const cooling = Math.exp(-delta / 1900);
+    const radius = (wide ? 200 : pitch * 33) * (1 + 0.05 * Math.sin(now / 700));
+    const cooling = Math.exp(-delta / (wide ? 1900 : 2600));
+    // No palco pequeno fica sempre um vestígio dos retratos, para nunca parecer vazio
+    const ember = wide ? 0 : 0.28;
     pen.clearRect(0, 0, W, H);
     dots.forEach((dot, i) => {
       const distance =
         Math.hypot(dot.x - glow.x, dot.y - glow.y) +
-        14 * Math.sin(dot.x / 38 + now / 500) * Math.cos(dot.y / 44);
+        (wide ? 14 : 6) * Math.sin(dot.x / 38 + now / 500) * Math.cos(dot.y / 44);
       const lit = smooth((radius - distance) / (radius * 0.75));
-      const h = (heat[i] = still ? 0.45 : Math.max(heat[i] * cooling, lit));
+      const h = (heat[i] = still ? (wide ? 0.45 : 0.75) : Math.max(heat[i] * cooling, lit, ember));
       if (h < 0.03) return;
       pen.globalAlpha = dot.alpha * clamp(h * 1.3);
       pen.fillStyle = dot.color;
@@ -129,8 +157,10 @@
 
   function follow(event) {
     const box = canvas.getBoundingClientRect();
+    const y = event.clientY - box.top;
+    if (y > box.height) return;
     pointer.x = event.clientX - box.left;
-    pointer.y = event.clientY - box.top;
+    pointer.y = y;
     pointer.at = performance.now();
   }
 
@@ -143,14 +173,11 @@
       }),
     );
     layout();
-    glow.x = W * 0.85;
-    glow.y = H * 0.4;
+    Object.assign(glow, faces[0]);
+    began = performance.now();
     sync();
-    let width = innerWidth;
     addEventListener("resize", () => {
-      // No telemóvel a barra do browser muda a altura ao fazer scroll; aí não se redesenha.
-      if (!wide && width === innerWidth) return;
-      width = innerWidth;
+      if (canvas.clientWidth === W && canvas.clientHeight === H) return;
       layout();
       if (reducedMotion.matches) paint(0, 0, true);
     });

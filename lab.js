@@ -495,43 +495,10 @@ function buildLab() {
   }
   arrange();
   layout.onchange = arrange;
-  const h = $("h1");
-  h.innerHTML = h.innerHTML
-    .replace(
-      "João Franco,",
-      '<span class="keep"><button class="who">João Franco</button>,</span>',
-    )
-    .replace(
-      "<em>Full-Stack &amp; AI Engineer</em>",
-      '<button class="who role">Full-Stack &amp; AI Engineer</button>',
-    );
 }
 document.addEventListener("DOMContentLoaded", () => {
   const dot = $("#pointer"),
-    peek = $("#peek"),
     fine = matchMedia("(hover:hover) and (pointer:fine)");
-  let timeout, active;
-  const hide = () => {
-    peek.classList.remove("up");
-    active = null;
-    clearTimeout(timeout);
-  };
-  function reveal(el) {
-    if (active === el) return;
-    hide();
-    active = el;
-    let r = el.getBoundingClientRect();
-    peek.style.left =
-      Math.max(
-        10,
-        Math.min(
-          innerWidth - peek.offsetWidth - 10,
-          r.left + r.width / 2 - peek.offsetWidth / 2,
-        ),
-      ) + "px";
-    peek.style.top = Math.max(6, r.top - peek.offsetHeight - 9) + "px";
-    peek.classList.add("up");
-  }
   document.addEventListener("pointermove", (e) => {
     if (!fine.matches || e.pointerType !== "mouse" || dlg.open) return;
     document.documentElement.classList.add("custom");
@@ -550,23 +517,8 @@ document.addEventListener("DOMContentLoaded", () => {
             : "";
     if (dot.textContent !== label) dot.textContent = label;
     dot.classList.toggle("over", !!el);
-    if (el?.matches(".who")) reveal(el);
-    else hide();
-  });
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest(".who");
-    if (el) {
-      reveal(el);
-      clearTimeout(timeout);
-      timeout = setTimeout(hide, 2100);
-    } else hide();
-  });
-  document.addEventListener("focusin", (e) => {
-    if (e.target.matches(".who:focus-visible")) reveal(e.target);
-    else hide();
   });
   const reset = () => {
-    hide();
     dot.hidden = true;
     document.documentElement.classList.remove("custom");
   };

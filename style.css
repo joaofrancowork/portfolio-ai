@@ -112,6 +112,18 @@ header {
   width: 100%;
   height: 100vh;
 }
+@media (max-width: 1099px) {
+  :root {
+    --stage: clamp(176px, 46vw, 290px);
+  }
+  .head {
+    margin-bottom: var(--stage);
+  }
+  #lantern canvas {
+    position: absolute;
+    height: calc(var(--stage) + 70px);
+  }
+}
 #lang {
   font: 13px Plex;
   word-spacing: 3px;
@@ -804,7 +816,7 @@ summary {
     padding: 25px 0 40px;
   }
   h1 {
-    font-size: clamp(25px, 6.8vw, 33px);
+    font-size: clamp(20px, 6.35vw, 33px);
     margin-top: 17px;
   }
   .wide {
@@ -935,52 +947,6 @@ aside strong img {
 }
 .keep {
   white-space: nowrap;
-}
-.who {
-  font: inherit;
-  letter-spacing: inherit;
-  line-height: inherit;
-  white-space: nowrap;
-}
-.who.role {
-  color: #999;
-}
-.who:is(:hover, :focus-visible) {
-  color: #ff632d;
-}
-#peek {
-  width: 181px;
-  height: 126px;
-  position: fixed;
-  z-index: 15;
-  opacity: 0;
-  pointer-events: none;
-  border-radius: 8px;
-  overflow: hidden;
-  transform-origin: 50% 100%;
-  transform: scale(0.75) rotate(-8deg);
-  box-shadow: 0 6px 25px #0005;
-  border: 3px solid #353535;
-}
-#peek.up {
-  opacity: 1;
-  transform: scale(1) rotate(-3deg);
-  transition: transform 0.16s cubic-bezier(0.15, 1.8, 0.65, 1);
-}
-#peek img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 44% 40%;
-  transform: scale(1.6);
-  transform-origin: 42% 42%;
-}
-#peek:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(#0006 0.65px, transparent 1px) 0 0/3px 3px;
-  mix-blend-mode: multiply;
 }
 #pointer {
   position: fixed;
@@ -1300,10 +1266,6 @@ aside strong img {
   object-position: center 25%;
 }
 @media (max-width: 720px) {
-  #peek {
-    width: 138px;
-    height: 99px;
-  }
   .labTitle {
     font-size: 14px;
   }
