@@ -924,6 +924,9 @@ aside strong img {
     margin-bottom: 12px;
   }
 }
+.keep {
+  white-space: nowrap;
+}
 .who {
   font: inherit;
   letter-spacing: inherit;

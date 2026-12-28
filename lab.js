@@ -497,10 +497,13 @@ function buildLab() {
   layout.onchange = arrange;
   const h = $("h1");
   h.innerHTML = h.innerHTML
-    .replace("João Franco", '<button class="who">João Franco</button>')
     .replace(
-      "<em>AI Engineer</em>",
-      '<button class="who role">AI Engineer</button>',
+      "João Franco,",
+      '<span class="keep"><button class="who">João Franco</button>,</span>',
+    )
+    .replace(
+      "<em>Full-Stack &amp; AI Engineer</em>",
+      '<button class="who role">Full-Stack &amp; AI Engineer</button>',
     );
 }
 document.addEventListener("DOMContentLoaded", () => {
