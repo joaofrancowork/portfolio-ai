@@ -433,7 +433,7 @@ function render() {
   $(".cv").href =
     "assets/CV_JoaoPedroFranco_UXUI_AI_Engineer_" + tr("PT", "EN") + ".pdf";
   $(".cv").download =
-    "CV_Joao_Pedro_Guerrinha_Franco_FullStack_AI_" + tr("PT", "EN") + ".pdf";
+    "CV_Joao_Pedro_Guerrinha_Franco_Service_Designer_AI_Engineer_" + tr("PT", "EN") + ".pdf";
   $("#projects").innerHTML = projects()
     .map(
       ([title, type, tech, lead, desc, stats], i) =>
