@@ -19,6 +19,6 @@ Each directory is a standalone static application. Its README covers the method,
 
 ## Maintenance
 
-The portfolio includes full copies of the four tools so it works offline. The separate repositories are snapshots of their respective directories. After changes, regenerate the corresponding source ZIP inside `projects/` and sync that directory with its repository using `git subtree split --prefix=projects/NAME`. The repositories do not update automatically.
+Each tool is developed in its own repository, where its tests run. This site keeps a full copy in `projects/NAME/` and a ZIP of it, so it works offline. To update them after a change, export the repository's `main` branch over both with `git archive`. They do not update automatically.
 
 The portfolio contains personal CVs, photographs, project artwork and approved-for-portfolio examples. Review these assets before making the site public. ELEVA application source code and customer records are outside this repository.

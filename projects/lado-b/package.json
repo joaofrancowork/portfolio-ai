@@ -1,0 +1,22 @@
+{
+  "name": "lado-b",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Finds the sounds closest to yours, by tone or by rhythm, without leaving the browser.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "node --test",
+    "e2e": "playwright test",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@playwright/test": "^1.66.1"
+  }
+}

@@ -609,7 +609,7 @@ function buildTools() {
     const launch = el.querySelector("a");
     el.querySelector("button").onclick = () =>
       show(
-        `<small>João Franco　/　${tech}</small><h2>${name}</h2><p>${caption}</p><div class="labLinks"><a class="source" href="${launch.href}" target="_blank" rel="noopener">${tr("Experimentar", "Try it")} ↗</a><a class="source" href="projects/${slug}.zip" download>${tr("Código", "Source")} ↓ ZIP</a></div>${launch.outerHTML}<p class="story">${idea}</p><p class="story">${method}</p>`,
+        `<small>João Franco　/　${tech}</small><h2>${name}</h2><p>${caption}</p><div class="labLinks"><a class="source" href="${launch.href}" target="_blank" rel="noopener">${tr("Experimentar", "Try it")} ↗</a>${source(slug)}<a class="source" href="projects/${slug}.zip" download>ZIP ↓</a></div>${launch.outerHTML}<p class="story">${idea}</p><p class="story">${method}</p>`,
       );
   });
 }
