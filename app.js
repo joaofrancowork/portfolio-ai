@@ -13,6 +13,7 @@ for (const el of all(".social"))
 $("#logos").innerHTML = [
   "Python",
   "TypeScript",
+  "Node.js",
   "React",
   "Supabase",
   "n8n",
@@ -20,7 +21,7 @@ $("#logos").innerHTML = [
   "Docker",
   "Figma",
 ]
-  .map((n) => "<span>" + icon(n.toLowerCase()) + n + "</span>")
+  .map((n) => "<span>" + icon(n.toLowerCase().replace(".", "")) + n + "</span>")
   .join("");
 $("#logos").innerHTML += $("#logos").innerHTML;
 function preview(i) {

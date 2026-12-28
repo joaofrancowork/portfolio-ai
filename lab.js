@@ -498,13 +498,41 @@ function buildLab() {
 }
 document.addEventListener("DOMContentLoaded", () => {
   const dot = $("#pointer"),
-    fine = matchMedia("(hover:hover) and (pointer:fine)");
+    fine = matchMedia("(hover:hover) and (pointer:fine)"),
+    calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let tx = 0,
+    ty = 0,
+    x = 0,
+    y = 0,
+    last = 0,
+    raf = 0;
+  dot.hidden = true;
+  const place = () =>
+    (dot.style.transform = "translate3d(" + x + "px," + y + "px,0)");
+  const follow = (now) => {
+    const k = 1 - Math.exp(-14 * Math.min((now - last) / 1000, 0.05));
+    last = now;
+    x += (tx - x) * k;
+    y += (ty - y) * k;
+    const there = Math.hypot(tx - x, ty - y) < 0.1;
+    if (there) ((x = tx), (y = ty));
+    place();
+    raf = there ? 0 : requestAnimationFrame(follow);
+  };
   document.addEventListener("pointermove", (e) => {
     if (!fine.matches || e.pointerType !== "mouse" || dlg.open) return;
     document.documentElement.classList.add("custom");
     const el = e.target.closest("button,a");
-    dot.style.transform =
-      "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
+    tx = e.clientX;
+    ty = e.clientY;
+    if (dot.hidden || calm.matches) {
+      x = tx;
+      y = ty;
+      place();
+    } else if (!raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(follow);
+    }
     dot.hidden = false;
     const label = !el
       ? ""
@@ -526,7 +554,53 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("blur", reset);
   window.addEventListener("scroll", reset, { passive: true });
   document.addEventListener("keydown", reset);
+  document.addEventListener(
+    "pointerdown",
+    (e) => {
+      if (
+        e.pointerType === "mouse" &&
+        e.button === 0 &&
+        e.target.closest?.("a[href],button:not(:disabled),summary,label")
+      )
+        clickSound();
+    },
+    { passive: true },
+  );
 });
+/* Som do clique: um "toc" que cai de 1200 para 560 Hz e um estalido por cima. */
+let clickCtx, clickNoise;
+function clickSound() {
+  if (!window.AudioContext) return;
+  const ac = (clickCtx ??= new AudioContext());
+  if (ac.state === "suspended") ac.resume();
+  const t = ac.currentTime,
+    tone = ac.createOscillator(),
+    level = ac.createGain();
+  tone.frequency.setValueAtTime(1200, t);
+  tone.frequency.exponentialRampToValueAtTime(560, t + 0.04);
+  level.gain.setValueAtTime(0.0001, t);
+  level.gain.exponentialRampToValueAtTime(0.045, t + 0.002);
+  level.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+  tone.connect(level).connect(ac.destination);
+  tone.start(t);
+  tone.stop(t + 0.07);
+  if (!clickNoise) {
+    const n = Math.round(ac.sampleRate * 0.012);
+    clickNoise = ac.createBuffer(1, n, ac.sampleRate);
+    const d = clickNoise.getChannelData(0);
+    for (let i = 0; i < n; i++)
+      d[i] = (Math.random() * 2 - 1) * Math.exp((-6 * i) / n);
+  }
+  const snap = ac.createBufferSource(),
+    high = ac.createBiquadFilter(),
+    soft = ac.createGain();
+  snap.buffer = clickNoise;
+  high.type = "highpass";
+  high.frequency.value = 2800;
+  soft.gain.value = 0.05;
+  snap.connect(high).connect(soft).connect(ac.destination);
+  snap.start(t);
+}
 function buildTools() {
   const entries = [
     [

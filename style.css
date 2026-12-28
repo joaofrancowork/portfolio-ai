@@ -948,39 +948,71 @@ aside strong img {
 .keep {
   white-space: nowrap;
 }
+/* Rato: luva no que se clica, seta no resto. O ponto branco segue-o com um ligeiro atraso. */
+html,
+button:disabled,
+.sample button:disabled {
+  cursor: url("assets/cursor-arrow.png") 3 2, auto;
+  cursor:
+    image-set(
+        url("assets/cursor-arrow.png") 1x,
+        url("assets/cursor-arrow@2x.png") 2x
+      )
+      3 2,
+    auto;
+}
+a[href],
+button:not(:disabled),
+summary,
+label,
+select,
+.reports label,
+input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"]) {
+  cursor: url("assets/cursor-hand.png") 10 2, pointer;
+  cursor:
+    image-set(
+        url("assets/cursor-hand.png") 1x,
+        url("assets/cursor-hand@2x.png") 2x
+      )
+      10 2,
+    pointer;
+}
 #pointer {
   position: fixed;
   z-index: 50;
-  top: -6px;
-  left: -6px;
+  top: 0;
+  left: 0;
   pointer-events: none;
-  background: #ff571c;
+  background: #fff;
   border-radius: 40px;
-  color: #fff;
+  color: #111;
   white-space: nowrap;
   font: 12px Plex;
   text-transform: uppercase;
   display: none;
 }
 @media (hover: hover) and (pointer: fine) {
-  html.custom:not(:has(dialog[open])) :is(body, body *) {
-    cursor: none;
-  }
   html.custom:not(:has(dialog[open])) #pointer:not([hidden]) {
     display: block;
   }
   #pointer:empty {
-    height: 12px;
-    width: 12px;
+    height: 8px;
+    width: 8px;
+    margin: -4px;
+    mix-blend-mode: difference;
+    transition:
+      width 0.25s,
+      height 0.25s,
+      margin 0.25s;
   }
   #pointer.over:empty {
-    width: 16px;
-    height: 16px;
-    margin: -2px;
+    width: 34px;
+    height: 34px;
+    margin: -17px;
   }
   #pointer:not(:empty) {
     padding: 7px 12px;
-    margin: -8px 0 0 10px;
+    margin: 20px 0 0 22px;
   }
 }
 .labTitle {
