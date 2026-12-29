@@ -448,7 +448,7 @@ function render() {
   $(".cv").href =
     "assets/CV_JoaoPedroFranco_UXUI_AI_Engineer_" + tr("PT", "EN") + ".pdf";
   $(".cv").download =
-    "CV_Joao_Pedro_Guerrinha_Franco_Service_Designer_AI_Engineer_" + tr("PT", "EN") + ".pdf";
+    "CV_Joao_Pedro_Guerrinha_Franco_Agentic_AI_Engineer_" + tr("PT", "EN") + ".pdf";
   $("#projects").innerHTML = projects()
     .map(
       ([title, type, tech, lead, desc, stats], i) =>
@@ -485,8 +485,8 @@ function render() {
     [
       "AI & ML",
       tr(
-        "Claude API, OpenAI API, Gemini API, Grok, MCP, RAG, Embeddings, Pesquisa híbrida, Chroma, Qdrant, Tool calling, Sistemas multiagente, Structured outputs, Prompt engineering, Evals, Guardrails, LoRA, PyTorch, scikit-learn, pandas",
-        "Claude API, OpenAI API, Gemini API, Grok, MCP, RAG, Embeddings, Hybrid search, Chroma, Qdrant, Tool calling, Multi-agent systems, Structured outputs, Prompt engineering, Evals, Guardrails, LoRA, PyTorch, scikit-learn, pandas",
+        "Claude API, OpenAI API, Gemini API, Grok, MCP, RAG, Embeddings, Pesquisa híbrida, Chroma, Qdrant, Tool calling, Sistemas multiagente, LangGraph (em aprendizagem), Structured outputs, Prompt engineering, Evals, Guardrails, LoRA, PyTorch, scikit-learn, MLflow, pandas",
+        "Claude API, OpenAI API, Gemini API, Grok, MCP, RAG, Embeddings, Hybrid search, Chroma, Qdrant, Tool calling, Multi-agent systems, LangGraph (learning), Structured outputs, Prompt engineering, Evals, Guardrails, LoRA, PyTorch, scikit-learn, MLflow, pandas",
       ),
     ],
     [
