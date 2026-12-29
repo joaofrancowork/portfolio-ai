@@ -6,9 +6,11 @@ function cases() {
   return [
     {
       slug: "volante",
-      name: "BMW Volante",
+      name: tr("BMW Volante", "BMW Steering&nbsp;Wheel"),
+      enter: tr("Entra no carro", "Get in the car"),
       demo: tr("projects/volante/", "projects/volante/?lang=en"),
       wide: true,
+      inEnglish: ["volante", "volante-2", "volante-phone", "volante-a1", "volante-a2", "volante-a3"],
       sectors: [tr("Automóvel", "Automotive"), "Software", "UX/UI Design", tr("Voz", "Voice")],
       line: tr(
         "Três teclas no volante que mudam com o que se passa na estrada.",
@@ -157,6 +159,7 @@ function cases() {
     {
       slug: "acerto",
       name: "Acerto",
+      enter: tr("Acerta as contas", "Balance the books"),
       sectors: ["Fintech", "B2B"],
       line: tr(
         "Reconciliação bancária que explica cada correspondência.",
@@ -228,6 +231,7 @@ function cases() {
     {
       slug: "crivo",
       name: "Crivo",
+      enter: tr("Defende o agente", "Defend the agent"),
       sectors: [tr("Cibersegurança", "Cybersecurity"), tr("Agentes de IA", "AI agents")],
       line: tr(
         "Testes de segurança para agentes de IA.",
@@ -298,6 +302,7 @@ function cases() {
     {
       slug: "ronda",
       name: "Ronda",
+      enter: tr("Entra na enfermaria", "Step onto the ward"),
       sectors: [tr("Saúde", "Healthcare"), "B2B"],
       line: tr(
         "Passagem de turno para enfermarias, com a prova de cada frase.",
@@ -370,6 +375,7 @@ function cases() {
     {
       slug: "intervalo",
       name: "Intervalo",
+      enter: tr("Mexe na equipa", "Make your changes"),
       sectors: ["B2C", tr("Desporto", "Sports")],
       line: tr(
         "Um quadro tático que mostra quem controla o campo.",
@@ -442,10 +448,12 @@ const caseOf = (hash) => cases().find(({ slug }) => "#" + slug === hash);
 const tags = (list) =>
   `<ul class="tags">${list.map((tag) => `<li>${tag}</li>`).join("")}</ul>`;
 const external = (href, text) =>
-  `<a href="${href}" target="_blank" rel="noopener">${text} <span aria-hidden="true">↗</span></a>`;
-/* A project with its own `demo` lives in this site and has no public repository. */
-const caseLinks = ({ slug, demo }, name) =>
-  `<p class="caseLinks">${external(demo || DEMO + slug + "/", tr("Abrir a demo", "Open the demo"))}${demo ? "" : external(REPO + slug, tr("Ver o código", "Read the code"))}${name ? `<a href="#${slug}" aria-label="${tr("Caso de estudo", "Case study")}, ${name}">${tr("Caso de estudo", "Case study")} <span aria-hidden="true">→</span></a>` : ""}</p>`;
+  `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+/* Pictures listed in `inEnglish` have a second version, with the screens in English. */
+const shot = (item, file) => (en && item.inEnglish?.includes(file) ? file + "-en" : file);
+/* `enter` is the text of the main button: what you do in that demo. A project with its own `demo` lives in this site and has no public repository. */
+const caseLinks = ({ slug, demo, enter }, name) =>
+  `<p class="caseLinks">${external(demo || DEMO + slug + "/", enter)}${demo ? "" : external(REPO + slug, tr("Ver o código", "Read the code"))}${name ? `<a href="#${slug}" aria-label="${tr("Caso de estudo", "Case study")}, ${name}">${tr("Caso de estudo", "Case study")}</a>` : ""}</p>`;
 const madeWith = ({ design, engineering }) =>
   `<dl class="made">
     <div><dt>${tr("Design de produto", "Product design")}</dt><dd>${tags(design)}</dd></div>
@@ -457,8 +465,8 @@ function buildWork() {
     .map(
       (item) => `<article${item.wide ? ' class="lead"' : ""}>
         <a class="caseCard ${item.slug}" href="#${item.slug}">
-          <img src="assets/work/${item.slug}.webp" width="2240" height="${item.wide ? 1068 : 1720}" alt="" />
-          <video src="assets/work/${item.slug}.mp4" width="1120" height="${item.wide ? 540 : 860}" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <img src="assets/work/${shot(item, item.slug)}.webp" width="2240" height="${item.wide ? 1068 : 1720}" alt="" />
+          <video src="assets/work/${shot(item, item.slug)}.mp4" width="1120" height="${item.wide ? 540 : 860}" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <h3>${item.name}</h3>
           ${tags(item.sectors)}
         </a>
@@ -510,7 +518,7 @@ function playPreview(card) {
 function openCase(item) {
   const { slug, name, sectors, line, note, overview, moments, chart, why, process, before, decisions, result, refs, legal, wide } = item;
   const picture = (file, alt) =>
-    `<img loading="lazy" src="assets/work/${file}.webp" alt="${alt}">`;
+    `<img loading="lazy" src="assets/work/${shot(item, file)}.webp" alt="${alt}">`;
   const cite = (text) =>
     text.replace(/\[(\d)\]/g, (_, n) => `<sup><a href="${refs[n - 1][3]}" target="_blank" rel="noopener" aria-label="${tr("Referência", "Reference")} ${n}">${n}</a></sup>`);
   const list = (items) =>
