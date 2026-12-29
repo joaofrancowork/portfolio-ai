@@ -4,7 +4,7 @@ Bilingual portfolio in Portuguese and English. Open `index.html` directly or run
 
 ## Featured work
 
-`work.js` holds the five featured projects, what each one was made with and their case studies in both languages. Each case study has its own address, for example `/#acerto`. The products live in their own repositories: [acerto](https://github.com/joaofrancowork/acerto), [crivo](https://github.com/joaofrancowork/crivo), [ronda](https://github.com/joaofrancowork/ronda) and [intervalo](https://github.com/joaofrancowork/intervalo). BMW Volante, the car interior prototype, lives in `projects/volante/` and has no repository of its own. Screenshots and the short recordings that play on the cards are in `assets/work/`.
+`work.js` holds the five featured projects, what each one was made with and their case studies in both languages. Each case study has its own address, for example `/#acerto`. The products live in their own repositories: [acerto](https://github.com/joaofrancowork/acerto), [crivo](https://github.com/joaofrancowork/crivo), [ronda](https://github.com/joaofrancowork/ronda) and [intervalo](https://github.com/joaofrancowork/intervalo). BMW Volante, the car interior prototype, lives in `projects/volante/` and has no repository of its own. Add `?lang=en` to its address for the English version. Screenshots and the short recordings that play on the cards are in `assets/work/`.
 
 ## Interactive projects
 

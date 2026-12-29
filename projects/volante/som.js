@@ -1,4 +1,5 @@
 // Tudo o que se ouve: música, estrada, chuva, ar, teclas e a voz do carro.
+import { tr } from './lingua.js';
 export const FAIXAS = ['Linha de Costa', 'Ponte ao Fim do Dia', 'Noite na A1', 'Maresia'];
 let c, saida, gMus, filMus, gMundo, gFx, eco, el, amb = {}, faixa = -1, querTocar = true, calada = false, aFalar = 0, vol = 1, aoFim = () => {}, medidor;
 const blobs = {}, alvo = (p, v, t = .12) => p.setTargetAtTime(v, c.currentTime, t);
@@ -72,14 +73,17 @@ const FX = {
 };
 export function efeito(n) { if (c && !calada && c.state === 'running') FX[n](); }
 
-/* a voz do carro: a portuguesa que o aparelho tiver */
+/* a voz do carro: a melhor que o aparelho tiver na língua da demo */
 const S = self.speechSynthesis; S?.getVoices();
-export function vozPt() {
-  const l = S ? S.getVoices().filter(v => /^pt/i.test(v.lang)) : [], pontos = v => (/pt.?PT/i.test(v.lang) ? 10 : 0) + (/premium|natural|neural|online/i.test(v.name) ? 4 : /enhanced|melhorad|google/i.test(v.name) ? 3 : 0) + (/joana|catarina|raquel|ines|fernanda/i.test(v.name) ? 1 : 0); return l.sort((a, b) => pontos(b) - pontos(a))[0];
+const [LINGUA, PAIS, NOMES] = tr([/^pt/i, /pt.?PT/i, /joana|catarina|raquel|ines|fernanda/i], [/^en/i, /en.?GB/i, /daniel|kate|serena|stephanie|martha|arthur|sonia|libby|ryan/i]);
+// o Mac traz vozes inglesas a brincar, que não servem para um carro
+const BRINCAR = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|grandma|grandpa|rocko|eddy|flo|reed|sandy|shelley/i;
+export function voz() {
+  const l = S ? S.getVoices().filter(v => LINGUA.test(v.lang)) : [], pontos = v => (PAIS.test(v.lang) ? 10 : 0) + (/premium|natural|neural|online/i.test(v.name) ? 4 : /enhanced|melhorad|google/i.test(v.name) ? 3 : 0) + (NOMES.test(v.name) ? 1 : 0) - (BRINCAR.test(v.name) ? 20 : 0); return l.sort((a, b) => pontos(b) - pontos(a))[0];
 }
 export const falando = () => aFalar > 0;
 export function fala(txt) {
-  const v = vozPt(); if (!S || !c || calada || !v) return Promise.resolve(false); S.cancel(); aFalar++;
+  const v = voz(); if (!S || !c || calada || !v) return Promise.resolve(false); S.cancel(); aFalar++;
   return new Promise(r => { let feito = 0; const fim = () => { if (feito++) return; clearTimeout(t); aFalar--; r(true); }, t = setTimeout(() => { S.cancel(); fim(); }, 3000 + txt.length * 110), u = fala.u = new SpeechSynthesisUtterance(txt); u.voice = v; u.lang = v.lang; u.rate = 1.04; u.onend = u.onerror = fim; S.speak(u); });
 }
 export const calaVoz = () => S?.cancel();

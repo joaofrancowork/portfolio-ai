@@ -64,13 +64,18 @@ function pedaco(o, t) { // o: original, t: limpo
   if (tem('^ *(sim|claro|marca|reserva|confirm|podes?|ok|okay|esta bem|isso|bora|forca|pode ser|quero|certo|exato)\\b')) return [{ i: 'sim' }];
   return r;
 }
+// um de cada; em “não, cancela” ou “sim, envia” conta só a palavra que diz o que fazer
+export function unicos(r) {
+  const visto = new Set(), certo = r.some(x => x.i === 'cancela' || x.i === 'envia');
+  return r.filter(x => !(certo && (x.i === 'sim' || x.i === 'nao')) && !visto.has(x.i) && visto.add(x.i));
+}
 export function entende(frase) {
   const o = frase.normalize('NFC'), t = limpa(o), corte = new RegExp(`(?:[,.;!?]\\s*(?:e |depois |tambem )?|\\s(?:e|depois|e depois|e tambem)\\s)(?=(?:${VERBO})\\b)|\\s(?=(?:avisa|(?:marca|reserva) (?:uma )?mesa)\\b)`, 'g');
   // corta a frase antes de cada verbo; procura no original para apanhar as vírgulas
   const u = [...o].map((c, i) => /[,.;!?]/.test(c) ? c : t[i]).join(''), pts = [0]; let m;
   while (m = corte.exec(u)) { pts.push(m.index); if (!m[0]) corte.lastIndex++; }
   const r = []; pts.forEach((a, i) => { const b = pts[i + 1] ?? o.length; let ini = a; const f = /^[\s,.;!?]*(?:(?:e|depois|tambem) )*/.exec(u.slice(a, b)); if (i) ini += f[0].length; r.push(...pedaco(o.slice(ini, b), t.slice(ini, b))); });
-  const visto = new Set(); return r.filter(x => !visto.has(x.i) && visto.add(x.i));
+  return unicos(r);
 }
 // texto da mensagem: horas em algarismos e, se só disser que vai tarde, a hora a que chega
 export function mensagem(corpo, eta) {

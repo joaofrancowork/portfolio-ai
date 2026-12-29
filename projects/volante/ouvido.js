@@ -1,4 +1,6 @@
 // O microfone. Usa o ditado da página do Claude quando existe e, fora dela, o reconhecimento de voz do browser.
+import { tr } from './lingua.js';
+const LINGUA = tr('pt-PT', 'en-GB');
 const SR = self.SpeechRecognition || self.webkitSpeechRecognition;
 let dit = null, semDit = false, semLingua = false, srMorto = !SR, s = null;
 self.claude?.use?.('dictation').then(d => {
@@ -23,9 +25,9 @@ export function ouve({ parcial, abriu, fim, erro, espera = 7000, pausa = 1500 })
   const falha = m => sai(() => { if (texto()) return fim(texto()); erro(m); });
   if (eu.dit) {
     eu.para = () => { clearTimeout(t); dead = setTimeout(eu.acaba, 2500); dit.stop().then(eu.acaba, eu.acaba); };
-    dit.start(semLingua ? {} : { language: 'pt-PT' }).then(eu.abre, e => { if (e?.code === 'not_granted' || e?.code === 'unavailable' && semLingua) semDit = true; if (e?.code === 'unavailable') semLingua = true; falha(e?.code || 'erro'); });
+    dit.start(semLingua ? {} : { language: LINGUA }).then(eu.abre, e => { if (e?.code === 'not_granted' || e?.code === 'unavailable' && semLingua) semDit = true; if (e?.code === 'unavailable') semLingua = true; falha(e?.code || 'erro'); });
   } else if (!srMorto) {
-    const r = new SR(); r.lang = 'pt-PT'; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
+    const r = new SR(); r.lang = LINGUA; r.interimResults = true; r.continuous = true; r.maxAlternatives = 1;
     r.onaudiostart = r.onstart = eu.abre; r.onend = () => eu.aberto || texto() ? eu.acaba() : falha('erro');
     r.onresult = e => { let a = '', b = ''; for (const x of e.results) x.isFinal ? a += ' ' + x[0].transcript : b += ' ' + x[0].transcript; eu.muda(a, b); };
     r.onerror = e => { if (['not-allowed', 'service-not-allowed', 'audio-capture', 'language-not-supported'].includes(e.error)) srMorto = e.error !== 'audio-capture'; if (e.error === 'no-speech' || e.error === 'aborted') return eu.acaba(); falha(e.error); };

@@ -7,7 +7,7 @@ function cases() {
     {
       slug: "volante",
       name: "BMW Volante",
-      demo: "projects/volante/",
+      demo: tr("projects/volante/", "projects/volante/?lang=en"),
       wide: true,
       sectors: [tr("Automóvel", "Automotive"), "Software", "UX/UI Design", tr("Voz", "Voice")],
       line: tr(
@@ -78,8 +78,8 @@ function cases() {
         [
           tr("Faltava o som", "It needed sound"),
           tr(
-          "Sem som não parecia uma viagem. Agora tem quatro músicas originais, ouve-se a estrada e a chuva, e o carro percebe o que lhe pedes em português e responde.",
-          "Without sound it didn’t feel like a trip. Now it has four original tracks, you can hear the road and the rain, and the car understands what you ask in Portuguese and answers back.",
+          "Sem som não parecia uma viagem. Agora tem quatro músicas originais, ouve-se a estrada e a chuva, e o carro percebe o que lhe pedes, em português ou em inglês, e responde.",
+          "Without sound it didn’t feel like a trip. Now it has four original tracks, you can hear the road and the rain, and the car understands what you ask, in Portuguese or English, and answers back.",
         ),
         ],
       ],
@@ -112,8 +112,8 @@ function cases() {
         ],
       ],
       result: tr(
-          "Está a funcionar e abre no browser, no computador ou no telemóvel. Passou nos testes automáticos, com 35 frases e 12 tamanhos de ecrã. Ainda não foi experimentado por pessoas a conduzir. Falta repetir com elas o teste dos metros e ver se olham mesmo menos para o ecrã. Os preços, as horas e os nomes são inventados. A mensagem e a reserva também não chegam a ninguém.",
-          "It works, and it opens in the browser, on a computer or a phone. It passed automated tests with 35 sentences and 12 screen sizes. It hasn’t been tried by people who are actually driving. The metres test still has to be repeated with them, to see if they really look at the screen less. For now it only speaks Portuguese. The prices, times and names are made up, and the message and the booking don’t reach anyone.",
+          "Está a funcionar e abre no browser, no computador ou no telemóvel. Passou nos testes automáticos, com 103 frases nas duas línguas e 12 tamanhos de ecrã. Ainda não foi experimentado por pessoas a conduzir. Falta repetir com elas o teste dos metros e ver se olham mesmo menos para o ecrã. Os preços, as horas e os nomes são inventados. A mensagem e a reserva também não chegam a ninguém.",
+          "It works, and it opens in the browser, on a computer or a phone. It passed automated tests with 103 sentences across the two languages and 12 screen sizes. It hasn’t been tried by people who are actually driving. The metres test still has to be repeated with them, to see if they really look at the screen less. The prices, times and names are made up, and the message and the booking don’t reach anyone.",
         ),
       refs: [
         ["Vi Bilägare", tr("julho de 2026", "July 2026"), "Touchscreens in cars are moving in the wrong direction", "https://www.vibilagare.se/touchscreens-cars-are-moving-wrong-direction"],
