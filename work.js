@@ -468,8 +468,8 @@ function buildWork() {
     .map(
       (item) => `<article${item.wide ? ' class="lead"' : ""}>
         <a class="caseCard ${item.slug}" href="#${item.slug}">
-          <img src="assets/work/${shot(item, item.slug)}.webp"${light(item, item.slug)} width="2240" height="${item.wide ? 1068 : 1720}" alt="" />
-          <video src="assets/work/${shot(item, item.slug)}.mp4" width="1120" height="${item.wide ? 540 : 860}" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <img loading="lazy" src="assets/work/${shot(item, item.slug)}.webp"${light(item, item.slug)} width="2240" height="${item.wide ? 1068 : 1720}" alt="" />
+          <video width="1120" height="${item.wide ? 540 : 860}" muted playsinline preload="none" aria-hidden="true" tabindex="-1">${item.wide ? `<source media="(max-width: 760px)" src="assets/work/${shot(item, item.slug)}-m.mp4">` : ""}<source src="assets/work/${shot(item, item.slug)}.mp4"></video>
           <h3>${item.name}</h3>
           ${tags(item.sectors)}
         </a>

@@ -41,5 +41,18 @@
   window.addEventListener("resize", schedule);
   motion.addEventListener("change", syncMotion);
   new ResizeObserver(schedule).observe(panel);
+
+  /* The last photo sits fixed behind the page, so loading="lazy" can't tell it is
+     still far away. It loads three screens before the end instead. */
+  const photo = scene.querySelector("img");
+  const nearby = new IntersectionObserver(
+    ([{ isIntersecting }]) => {
+      if (!isIntersecting) return;
+      nearby.disconnect();
+      photo.srcset = photo.dataset.srcset;
+    },
+    { rootMargin: "300% 0px" },
+  );
+  window.addEventListener("load", () => nearby.observe(section)); // by then the page has its real height
   syncMotion();
 })();

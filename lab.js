@@ -337,7 +337,7 @@ function studies() {
         "Dividi os PDF sem atravessar limites de página, para que cada resposta aponte para a passagem certa. Nas 29 perguntas com resposta do meu teste, a pesquisa híbrida encontrou sempre a página certa em primeiro lugar. A exatidão das respostas ficou nos 62% no conjunto de 32 perguntas. Encontrar e responder são dois problemas diferentes.",
         "I kept each PDF chunk on a single page so every answer could point to a precise source. Hybrid search ranked the right page first for all 29 answerable questions. Answer accuracy was 62% across the 32-question test. Retrieval and answering are separate problems.",
       ),
-      "screenshot.png",
+      "screenshot.webp",
     ],
     [
       "Lead Scoring",
@@ -351,7 +351,7 @@ function studies() {
         "Usei o conjunto público UCI Bank Marketing para prever conversões. Com todas as variáveis do modelo, uma divisão aleatória deu uma ROC-AUC de 0,812. Quando treinei com o passado e testei nos contactos seguintes, desceu para 0,561. A taxa de conversão variava ao longo da campanha.",
         "I used UCI Bank Marketing to predict conversions. With the full feature set, a random split gave a ROC-AUC of 0.812. Training on the past and testing on later contacts brought it down to 0.561. The conversion rate changed over the campaign.",
       ),
-      "mlflow-runs.png",
+      "mlflow-runs.webp",
     ],
     [
       "MCP Toolkit",
@@ -362,7 +362,7 @@ function studies() {
         "Criei um servidor MCP para ler bases SQLite, analisar CSV, consultar JSON, comparar texto e extrair conteúdo de páginas. As consultas SQLite são só de leitura. O exemplo abaixo mostra o resultado da ferramenta de análise de CSV no MCP Inspector.",
         "I built an MCP server for reading SQLite databases, profiling CSV files, querying JSON, comparing text and extracting web content. SQLite queries are read-only. Below is a CSV profile in MCP Inspector.",
       ),
-      "inspector.png",
+      "inspector.webp",
     ],
   ];
 }
@@ -469,12 +469,12 @@ function openStudy(i) {
 }
 function posters() {
   return [
-    '<div class="routing"><img src="assets/dispatch.jpg" alt=""></div>',
+    '<div class="routing"><img loading="lazy" src="assets/dispatch.jpg" alt=""></div>',
     `<div class="film"><small>MOVIELENS　/　ML–01</small><span>MovieLens</span><svg viewBox="0 0 480 210">${Array.from({ length: 11 }, (_, i) => '<ellipse cx="' + (100 + 28 * i) + '" cy="105" rx="80" ry="99" transform="rotate(' + (i - 5) * 10 + " " + (100 + 28 * i) + ' 105)" fill="none" stroke="currentColor" stroke-width="5"/>').join("")}</svg><small>RECOMMENDER SYSTEM　 ✳　 05 MODELS</small></div>`,
     `<div class="tune"><span>Fine-tune<br>Lab</span><small>QWEN 2.5　/　LoRA</small><div>${Array.from({ length: 144 }, (_, j) => '<i style="opacity:' + (0.09 + 0.9 * (0.5 + 0.5 * Math.cos(j * 0.81 + Math.floor(j / 12) ** 2))) + '"></i>').join("")}</div></div>`,
-    '<div class="docs"><span>RAG Docs</span><img src="assets/screenshot.png" alt=""></div>',
-    '<div class="leads"><small>LEAD SCORING　 /　 ROC-AUC</small><span>0.812 ↘</span><img src="assets/mlflow-runs.png" alt=""></div>',
-    '<div class="mcp"><span>⌘ MCP Toolkit</span><img src="assets/inspector.png" alt=""></div>',
+    '<div class="docs"><span>RAG Docs</span><img loading="lazy" src="assets/screenshot.webp" alt=""></div>',
+    '<div class="leads"><small>LEAD SCORING　 /　 ROC-AUC</small><span>0.812 ↘</span><img loading="lazy" src="assets/mlflow-runs.webp" alt=""></div>',
+    '<div class="mcp"><span>⌘ MCP Toolkit</span><img loading="lazy" src="assets/inspector.webp" alt=""></div>',
   ];
 }
 function buildLab() {
@@ -675,7 +675,7 @@ function buildTools() {
   $("#tools").innerHTML = entries
     .map(
       ([slug, name, caption, tech], i) =>
-        `<article class="tool"><a class="tryTool ${slug}" href="projects/${slug}/index.html?lang=${tr("pt", "en")}" target="_blank" rel="noopener" aria-label="${tr("Abrir", "Open")} ${name}"><img src="assets/${slug}-${tr("pt", "en")}.jpg" alt="${name}"></a><div class="caption"><button><b>${name}</b> ${caption} ${arrow}</button></div></article>`,
+        `<article class="tool"><a class="tryTool ${slug}" href="projects/${slug}/index.html?lang=${tr("pt", "en")}" target="_blank" rel="noopener" aria-label="${tr("Abrir", "Open")} ${name}"><img loading="lazy" src="assets/${slug}-${tr("pt", "en")}.webp" alt="${name}"></a><div class="caption"><button><b>${name}</b> ${caption} ${arrow}</button></div></article>`,
     )
     .join("");
   all(".tool").forEach((el, i) => {

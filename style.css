@@ -282,7 +282,7 @@ h2 {
 }
 .piece > div:first-child img {
   width: 100%;
-
+  height: auto;
   max-height: 490px;
   object-fit: cover;
 }
@@ -551,6 +551,7 @@ h3 {
 }
 .bio img {
   width: 105px;
+  height: auto;
   border-radius: 5px;
   float: right;
   margin: 0 0 12px 20px;
@@ -890,6 +891,7 @@ h1 {
 }
 #brandView img,
 .booking {
+  height: auto;
   transition: filter 0.35s;
 }
 #brandView:is(:hover, :focus-visible) img,

@@ -40,7 +40,7 @@ function preview(i) {
     `<div class="dash"><aside><strong><img src="assets/eleva.svg" alt=""></strong>⌂　 Visão geral<br>⊞　 Edifícios<br>◉　 Ocorrências<br>◎　 Contactos<br>▤　 Documentos</aside><article><small>Edifícios　 /　 Alameda</small><h4>Visão geral</h4><div class="metrics"><div>Frações<b>32</b></div><div>Ocorrências<b>08</b></div><div>Intervenções<b>03</b></div></div><h5>Ocorrências recentes</h5>${["Elevador A", "Luz da garagem", "Portão de entrada"].map((s, k) => '<div class="issue">◉　' + s + "<span>" + ["Em curso", "Aberta", "Resolvida"][k] + "</span></div>").join("")}</article></div>`,
     `<div class="player"><div><b>◉　 ELEVA Voice</b><span>01　/　03</span></div><div class="wave">${bars}</div><div><strong>▶</strong>　 Sofia　 ·　 Clínica dentária<span>00:08</span></div></div>`,
     `<div class="chat"><b>●　Eva</b><p>Olá! Posso marcar uma consulta?</p><p>Claro. Prefere de manhã ou à tarde?</p><p>De manhã, se possível.</p><p>Tenho uma vaga às 10h. Confirmo?</p></div>`,
-    '<img class="booking" src="assets/live1.webp" alt="">',
+    '<img class="booking" loading="lazy" width="2160" height="1425" src="assets/live1.webp" alt="">',
     `<div class="terminal">● ● ●　　 pipeline.py<br><br><b>$ python pipeline.py</b><br> ↳ research　 ·　 PT<br> ↳ enrich　　 ·　 199 records<br> ↳ score　　　·　 199 qualified<br><br><b>◌ awaiting human approval _</b></div>`,
     `<div class="video"><b>▶</b><div class="wave">${bars}</div><code>00:12:04　 /　 demo.mp4</code></div>`,
   ];
@@ -400,6 +400,20 @@ function project(i) {
   else lab(i);
 }
 $("#brandView").onclick = $("#brandGallery").onclick = () => gallery(0, 1);
+/* The first image of each project, with its size so the page never jumps.
+   The two heaviest have a smaller copy ("-s"); the gallery opens the full one. */
+const covers = {
+  eleva0: [1080, 1350],
+  p1: [1149, 736, "-s"],
+  n0: [1750, 1372],
+  32: [1149, 646, "-s"],
+  p3: [1280, 800],
+  47: [1069, 1069],
+};
+const cover = (name) => {
+  const [width, height, small = ""] = covers[name];
+  return `width="${width}" height="${height}" src="assets/${name}${small}.webp"`;
+};
 function gallery(i, start = 0) {
   const [title, type, images, desc] = designs()[i];
   show(
@@ -459,7 +473,7 @@ function render() {
   $("#archive").innerHTML = designs()
     .map(
       ([title, type, imgs]) =>
-        `<button class="piece"><div><img loading="lazy" alt="" src="assets/${imgs[0]}.webp"></div><div class="caption"><b>${title}</b> ${type} ${arrow}</div></button>`,
+        `<button class="piece"><div><img loading="lazy" alt="" ${cover(imgs[0])}></div><div class="caption"><b>${title}</b> ${type} ${arrow}</div></button>`,
     )
     .join("");
   all(".piece").forEach((el, i) => (el.onclick = () => gallery(i)));
