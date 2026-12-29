@@ -451,6 +451,9 @@ const external = (href, text) =>
   `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
 /* Pictures listed in `inEnglish` have a second version, with the screens in English. */
 const shot = (item, file) => (en && item.inEnglish?.includes(file) ? file + "-en" : file);
+/* The wide cover exists in 4K, plus a lighter copy that phones and smaller screens pick. */
+const light = (item, file) =>
+  item.wide && file === item.slug ? ` srcset="assets/work/${shot(item, file)}-1600.webp 1600w, assets/work/${shot(item, file)}.webp 3840w" sizes="(max-width: 1300px) 100vw, 1260px"` : "";
 /* `enter` is the text of the main button: what you do in that demo. A project with its own `demo` lives in this site and has no public repository. */
 const caseLinks = ({ slug, demo, enter }, name) =>
   `<p class="caseLinks">${external(demo || DEMO + slug + "/", enter)}${demo ? "" : external(REPO + slug, tr("Ver o código", "Read the code"))}${name ? `<a href="#${slug}" aria-label="${tr("Caso de estudo", "Case study")}, ${name}">${tr("Caso de estudo", "Case study")}</a>` : ""}</p>`;
@@ -465,7 +468,7 @@ function buildWork() {
     .map(
       (item) => `<article${item.wide ? ' class="lead"' : ""}>
         <a class="caseCard ${item.slug}" href="#${item.slug}">
-          <img src="assets/work/${shot(item, item.slug)}.webp" width="2240" height="${item.wide ? 1068 : 1720}" alt="" />
+          <img src="assets/work/${shot(item, item.slug)}.webp"${light(item, item.slug)} width="2240" height="${item.wide ? 1068 : 1720}" alt="" />
           <video src="assets/work/${shot(item, item.slug)}.mp4" width="1120" height="${item.wide ? 540 : 860}" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <h3>${item.name}</h3>
           ${tags(item.sectors)}
@@ -518,7 +521,7 @@ function playPreview(card) {
 function openCase(item) {
   const { slug, name, sectors, line, note, overview, moments, chart, why, process, before, decisions, result, refs, legal, wide } = item;
   const picture = (file, alt) =>
-    `<img loading="lazy" src="assets/work/${shot(item, file)}.webp" alt="${alt}">`;
+    `<img loading="lazy" src="assets/work/${shot(item, file)}.webp"${light(item, file)} alt="${alt}">`;
   const cite = (text) =>
     text.replace(/\[(\d)\]/g, (_, n) => `<sup><a href="${refs[n - 1][3]}" target="_blank" rel="noopener" aria-label="${tr("Referência", "Reference")} ${n}">${n}</a></sup>`);
   const list = (items) =>

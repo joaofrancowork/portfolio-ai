@@ -536,8 +536,12 @@ h3 {
   font-weight: 500;
   color: #eee;
 }
+.row div span {
+  white-space: nowrap;
+}
 .row div span:not(:last-child):after {
-  content: " · ";
+  content: "\a0· ";
+  white-space: normal;
 }
 .row p {
   grid-column: 2;

@@ -470,19 +470,36 @@ function render() {
     ],
     [
       "AI & ML",
-      "Claude API, OpenAI API, Gemini API, MCP, RAG, Tool calling, Evals, LoRA, scikit-learn, pandas",
+      tr(
+        "Claude API, OpenAI API, Gemini API, Grok, MCP, RAG, Embeddings, Pesquisa híbrida, Chroma, Qdrant, Tool calling, Sistemas multiagente, Structured outputs, Prompt engineering, Evals, Guardrails, LoRA, PyTorch, scikit-learn, pandas",
+        "Claude API, OpenAI API, Gemini API, Grok, MCP, RAG, Embeddings, Hybrid search, Chroma, Qdrant, Tool calling, Multi-agent systems, Structured outputs, Prompt engineering, Evals, Guardrails, LoRA, PyTorch, scikit-learn, pandas",
+      ),
+    ],
+    [
+      tr("Programar com IA", "AI-assisted coding"),
+      "Claude Code, GitHub Copilot, Codex",
     ],
     [
       tr("Voz e automação", "Voice & automation"),
-      "ElevenLabs, Whisper, Twilio, n8n, FFmpeg",
+      "ElevenLabs, Whisper, Twilio, n8n, LangChain, Webhooks, FFmpeg",
     ],
     [
       "Full stack",
-      "React, Node.js, FastAPI, PostgreSQL, Supabase, Cloudflare Workers, Docker, GitHub Actions, Vitest, Playwright, pytest",
+      tr(
+        "React, Vite, PWA, Node.js, FastAPI, APIs REST, PostgreSQL, Supabase",
+        "React, Vite, PWA, Node.js, FastAPI, REST APIs, PostgreSQL, Supabase",
+      ),
+    ],
+    [
+      tr("Testes e cloud", "Testing & cloud"),
+      "Vitest, Playwright, pytest, Git, GitHub Actions, Docker, Cloudflare Workers, Cloudflare D1",
     ],
     [
       tr("Design de produto", "Product design"),
-      "Figma, Framer, Webflow, Design systems, UX/UI, Branding",
+      tr(
+        "Figma, Framer, Webflow, Adobe Photoshop, Adobe Illustrator, Adobe InDesign, UX/UI, Design de serviços, Conversational UX, Prototipagem, Design systems, Acessibilidade, Branding",
+        "Figma, Framer, Webflow, Adobe Photoshop, Adobe Illustrator, Adobe InDesign, UX/UI, Service design, Conversational UX, Prototyping, Design systems, Accessibility, Branding",
+      ),
     ],
   ]
     .map(
