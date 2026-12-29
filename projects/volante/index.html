@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<title>BMW Volante</title>
+<meta name="description" content="Protótipo de um interior BMW em que as três teclas do volante mudam com o que se passa na estrada. Conceito independente, sem ligação à BMW.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Blinker:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="dentro" inert>
+  <section id="carro" aria-label="Interior do carro">
+    <canvas id="estrada" aria-hidden="true"></canvas>
+    <div id="cena">
+      <img class="luz" src="img/c1.webp" alt="" width="2400" height="1500">
+      <img class="luz" alt="" width="2400" height="1500">
+      <img class="luz" alt="" width="2400" height="1500">
+      <div id="fl" class="faixa" aria-hidden="true"></div>
+      <div id="fc" class="faixa" aria-hidden="true"></div>
+      <div id="fr" class="faixa" aria-hidden="true"></div>
+      <div id="ecra"></div>
+      <div id="te" aria-hidden="true"></div>
+      <div id="td" role="group" aria-label="Teclas do volante"></div>
+    </div>
+    <div id="topo"></div>
+  </section>
+  <section id="barra">
+    <div id="texto"><h1 id="titulo"></h1><p id="dica" aria-live="polite"></p>
+      <form id="escreve" hidden><input id="pedido" type="text" autocomplete="off" enterkeyhint="send" aria-label="Pedido ao carro" placeholder="Avisa a Marta que…"><button class="env">Enviar</button><button type="button" class="ex" data-a="exemplo">Usar exemplo</button></form></div>
+    <nav id="passos" aria-label="Situações da viagem"></nav>
+    <div id="lado"><div id="acao"></div><div id="vistas" role="group" aria-label="Aproximar"></div></div>
+    <p id="nota">Conceito independente, sem ligação à BMW. O símbolo é uma marca da BMW AG. Música original. Horas, preços e nomes são exemplos.</p>
+  </section>
+  <section id="painel" aria-label="Ecrã do carro"></section>
+</main>
+<div id="entrada" role="dialog" aria-modal="true" aria-labelledby="enome">
+  <div><h2 id="enome">BMW Volante</h2>
+  <p>Vais de Lisboa ao Porto e as três teclas do volante vão mudando pelo caminho. Liga o som, que há música e podes falar com o carro.</p>
+  <span><button id="entrar" class="pri">Entrar no carro</button><button id="calado">Entrar sem som</button></span></div>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

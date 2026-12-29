@@ -10,6 +10,13 @@
   font-weight: 400 700;
   font-display: swap;
 }
+/* Only for the names of the featured projects and the headings inside their case studies. */
+@font-face {
+  font-family: Manrope;
+  src: url(assets/title.woff2);
+  font-weight: 600;
+  font-display: swap;
+}
 @font-face {
   font-family: Plex;
   src: url(assets/mono.woff2);
@@ -1506,6 +1513,144 @@ input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"]) {
 .intervalo {
   background: #ffc400;
 }
+.volante {
+  background: #1c56bd;
+}
+/* The first project takes the full width, with a widescreen picture. */
+#cases .lead {
+  grid-column: 1 / -1;
+}
+.lead .caseCard {
+  aspect-ratio: 1.96;
+  background: var(--surface);
+}
+/* The labels sit above this picture, so they never cover the car's screen. */
+.lead .caseCard :is(img, video) {
+  inset: 32px 0 0;
+  width: 100%;
+  height: calc(100% - 32px);
+  object-fit: cover;
+  object-position: 38% 50%;
+}
+.lead .made {
+  column-gap: 48px;
+}
+.frame.cover {
+  padding: 0;
+}
+dialog.case .note {
+  color: #999;
+  font-size: 14px;
+}
+dialog.case header .note {
+  margin-top: 6px;
+}
+dialog.case sup {
+  font-size: 11px;
+  line-height: 0;
+}
+dialog.case sup a {
+  padding: 6px 2px;
+  color: #fafafa;
+}
+.metres {
+  margin: 26px 0 0;
+}
+.metres figcaption {
+  color: #fafafa;
+  font-size: 14px;
+  font-weight: 500;
+}
+.metres ul {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.metres li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 62px;
+  gap: 4px 12px;
+  align-items: center;
+}
+.metres li span {
+  grid-column: 1 / -1;
+}
+.metres i {
+  height: 14px;
+  background: #5b5b5b;
+}
+.metres .average i {
+  background: #4b8bf5;
+}
+.metres li b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.metres small {
+  color: #999;
+  font-size: 13px;
+}
+.before {
+  margin: 0;
+}
+.before div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.before span {
+  color: #fafafa;
+  font-size: 14px;
+}
+.before img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 10px;
+}
+.before figcaption {
+  margin-top: 8px;
+  color: #999;
+  font-size: 14px;
+}
+.refs {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding-left: 22px;
+}
+.refs li::marker {
+  color: #fafafa;
+}
+.refs span {
+  display: block;
+  color: #999;
+  font-size: 14px;
+}
+.moments {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.moments img {
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
+.moments b,
+.moments span {
+  display: block;
+}
+.moments span {
+  font-size: 14px;
+  line-height: 1.45;
+  text-wrap: balance;
+}
 .caseCard :is(img, video) {
   position: absolute;
   left: 7%;
@@ -1557,8 +1702,9 @@ input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"]) {
   left: 0;
   bottom: 0;
   padding: 12px 24px 0 8px;
-  font: 520 30px/1.2 Lora, Georgia, serif;
-  letter-spacing: -0.04em;
+  font: 600 30px/1.2 Manrope, Inter, sans-serif;
+  letter-spacing: -0.03em;
+  word-spacing: 0.08em;
 }
 .caseLinks {
   display: flex;
@@ -1621,6 +1767,9 @@ input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"]) {
   .caseCard:hover :is(img, video) {
     transform: translateY(-2%);
   }
+  .lead .caseCard:hover :is(img, video) {
+    transform: none;
+  }
   .caseLinks a:hover {
     background: #383838;
   }
@@ -1647,6 +1796,10 @@ dialog.case header {
 dialog.case h2 {
   margin: 14px 0 6px;
   color: #fafafa;
+  font-family: Manrope, Inter, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  word-spacing: 0.08em;
 }
 dialog.case header > p:first-of-type {
   font-size: 19px;
@@ -1666,8 +1819,9 @@ dialog.case section {
   margin: 0;
 }
 dialog.case section h3 {
-  font: 520 20px/1.4 Lora, Georgia, serif;
+  font: 600 20px/1.4 Manrope, Inter, sans-serif;
   letter-spacing: -0.03em;
+  word-spacing: 0.08em;
   color: #fafafa;
 }
 dialog.case section > dl:not(.made) {
@@ -1707,6 +1861,30 @@ dialog.case section > dl:not(.made) dd:last-child {
   #cases article {
     padding: 8px;
   }
+  .moments {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .moments li {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    column-gap: 16px;
+  }
+  .moments img {
+    grid-row: span 2;
+    margin: 0;
+  }
+  .moments b {
+    align-self: end;
+  }
+  /* Four labels are wide enough to reach the close button. */
+  dialog.case header .tags:has(li:nth-child(4)) {
+    margin-top: 18px;
+  }
+  .before div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
   .caseLinks a:first-child {
     flex-basis: 100%;
   }
@@ -1729,5 +1907,37 @@ dialog.case section > dl:not(.made) dd:last-child {
   .frame.pair img:last-child {
     width: 62%;
     margin: auto;
+  }
+}
+/* On small screens the name also moves off the picture, to keep the keys and the symbol in view. */
+@media (max-width: 1000px) {
+  .lead .caseCard {
+    display: grid;
+    aspect-ratio: auto;
+    text-decoration: none;
+  }
+  .lead .caseCard > * {
+    grid-column: 1;
+  }
+  .lead .caseCard :is(img, video) {
+    position: static;
+    grid-row: 2;
+    height: auto;
+    aspect-ratio: 2.07;
+  }
+  .lead .caseCard .tags {
+    position: static;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .lead .caseCard h3 {
+    position: static;
+    grid-row: 3;
+  }
+}
+@media (max-width: 370px) {
+  .lead .caseCard .tags li {
+    padding-inline: 5px;
+    font-size: 9.5px;
   }
 }

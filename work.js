@@ -1,9 +1,159 @@
-/* The four featured projects. Each has a card on the page and a case study at #name. */
+/* The five featured projects. Each has a card on the page and a case study at #name. */
 const REPO = "https://github.com/joaofrancowork/";
 const DEMO = "https://joaofrancowork.github.io/";
 
 function cases() {
   return [
+    {
+      slug: "volante",
+      name: "BMW Volante",
+      demo: "projects/volante/",
+      wide: true,
+      sectors: [tr("Automóvel", "Automotive"), "Software", "UX/UI Design", tr("Voz", "Voice")],
+      line: tr(
+        "Três teclas no volante que mudam com o que se passa na estrada.",
+        "Three steering wheel keys that change with what happens on the road.",
+      ),
+      note: tr(
+        "Projeto pessoal, dezembro de 2026. Conceito independente, sem ligação à BMW.",
+        "Personal project, December 2026. An independent concept with no connection to BMW.",
+      ),
+      overview: tr(
+          "Vais de Lisboa ao Porto a ouvir música e as três teclas do volante servem para isso. O vidro começa a embaciar e a tecla de cima passa a ligar o desembaciador. Mais à frente vem chuva forte, depois a bateria não chega, depois já vais atrasado, e as teclas vão mudando com a viagem. O ecrã mostra as mesmas opções, em grande. Com tudo tratado, voltam à música. Fiz um protótipo disto que se pode experimentar, com som, e dá para falar com o carro.",
+          "You’re driving from Lisbon to Porto with music on, and that’s what the three steering wheel keys are for. The windscreen starts to fog up and the top key turns into the demister. Further on there’s heavy rain, then the battery won’t make it, then you’re running late, and the keys keep changing along the way. The screen shows the same options, only bigger. Once it’s all sorted, they go back to music. I built a prototype you can try, with sound, and you can talk to the car.",
+        ),
+      moments: [
+        [tr("Música", "Music"), tr("Anterior, pausa e seguinte", "Previous, pause and next")],
+        [tr("Vidro embaciado", "Foggy glass"), tr("A de cima passa a desembaciar", "The top one becomes demist")],
+        [tr("Chuva forte", "Heavy rain"), tr("Mais distância e ir a 100", "More distance and down to 100")],
+        [tr("Bateria", "Battery"), tr("Escolher e marcar a paragem", "Choose and book the stop")],
+        [tr("Atraso", "Running late"), tr("A do meio passa a microfone", "The middle one becomes a mic")],
+      ],
+      challengeTitle: tr("O problema", "The problem"),
+      challenge: tr(
+          "A Vi Bilägare, uma revista sueca, mede quantos metros um carro anda a 110 km/h, numa pista fechada, enquanto o condutor faz quatro tarefas simples, como ligar o desembaciador ou mudar de rádio. Em 2022 a média era de 756 metros. Em 2026 já ia nos 813.[1] É fácil culpar os ecrãs, mas o pior carro de 2026 foi um Mazda com 50 botões.[2] E o melhor resultado dos dois testes é de um Volvo de 2005, com botões grandes que se encontram pelo tato.[1] O Euro NCAP também já dá mais pontos a quem mantém botões para o essencial.[3] Só que num volante cabem poucos, e alguém tem de escolher quais.",
+          "Vi Bilägare, a Swedish magazine, measures how many metres a car covers at 110 km/h, on a closed airfield, while the driver does four simple tasks, like switching on the defroster or changing the radio. In 2022 the average was 756 metres. By 2026 it was up to 813.[1] It’s easy to blame the screens, but the worst car in 2026 was a Mazda with 50 buttons.[2] And the best result across both tests belongs to a 2005 Volvo, with large buttons you can find by feel.[1] Euro NCAP now gives more points to cars that keep buttons for the essentials, too.[3] The trouble is that only a few fit on a steering wheel, and someone has to pick which.",
+        ),
+      chart: {
+        title: tr(
+          "Metros percorridos a 110 km/h até acabar as quatro tarefas",
+          "Metres covered at 110 km/h before finishing the four tasks",
+        ),
+        rows: [
+          [tr("Volvo V70 de 2005, botões grandes (teste de 2022)", "2005 Volvo V70, large buttons (2022 test)"), 306],
+          [tr("Volvo XC60 atual, comandos no ecrã", "Current Volvo XC60, controls on screen"), 485],
+          [tr("Média dos carros testados em 2022", "Average of the cars tested in 2022"), 756, 1],
+          [tr("Média dos carros testados em 2026", "Average of the cars tested in 2026"), 813, 1],
+          [tr("Volvo V60 de 2016, botões pequenos e menus", "2016 Volvo V60, small buttons and menus"), 863],
+          [tr("Mazda CX-60, 50 botões", "Mazda CX-60, 50 buttons"), 1137],
+        ],
+        source: tr("Fonte: Vi Bilägare, 2022 e 2026.[1][2]", "Source: Vi Bilägare, 2022 and 2026.[1][2]"),
+      },
+      why: tr(
+          "O que me prendeu foi a ideia de os botões irem aparecendo conforme o que se passa no carro. A BMW já faz uma parte disto: nos modelos novos, o volante só ilumina os botões que podes usar naquele momento.[4] O assistente já aceita várias perguntas na mesma frase[5] e o carro já te diz quanto custa carregar.[6] Quis ver o que acontecia se a própria tecla mudasse de função. Se o carro sabe que vem aí chuva, pode pôr-te a opção debaixo do polegar e poupar-te a ida ao menu.",
+          "What hooked me was the idea of buttons showing up depending on what’s going on in the car. BMW already does part of this: in the new models, the steering wheel only lights up the buttons you can use at that moment.[4] The assistant already takes several questions in one sentence[5] and the car already tells you what a charge costs.[6] I wanted to see what would happen if the key itself changed function. If the car knows rain is coming, it can put the option under your thumb and save you the trip to the menu.",
+        ),
+      process: [
+        [
+          tr("Comecei com três ideias", "I started with three ideas"),
+          tr(
+          "Atalhos no volante, um pedido por voz que tratava de várias coisas e o preço de cada paragem para carregar. Desenhei cada uma à parte.",
+          "Steering wheel shortcuts, a voice request that handled several things at once, and the price of each charging stop. I drew each one separately.",
+        ),
+        ],
+        [
+          tr("Fiquei com uma", "I kept one"),
+          tr(
+          "Quando experimentei o primeiro protótipo, do que gostei mesmo foi de ver as teclas a mudar. Desisti de ter três funções e pus a voz e o carregamento dentro da mesma viagem.",
+          "When I tried the first prototype, what I really liked was watching the keys change. I gave up on having three features and moved voice and charging into the same trip.",
+        ),
+        ],
+        [
+          tr("Refiz o interior", "I redid the interior"),
+          tr(
+          "O primeiro era genérico e não parecia um BMW. Voltei a fazê-lo em 3D, com o ecrã inclinado, a faixa de informação ao fundo do para-brisas e o volante dos modelos novos.",
+          "The first one was generic and didn’t look like a BMW. I made it again in 3D, with the angled screen, the information strip at the base of the windscreen and the steering wheel from the new models.",
+        ),
+        ],
+        [
+          tr("Faltava o som", "It needed sound"),
+          tr(
+          "Sem som não parecia uma viagem. Agora tem quatro músicas originais, ouve-se a estrada e a chuva, e o carro percebe o que lhe pedes em português e responde.",
+          "Without sound it didn’t feel like a trip. Now it has four original tracks, you can hear the road and the rain, and the car understands what you ask in Portuguese and answers back.",
+        ),
+        ],
+      ],
+      before: [
+        tr("Atalhos no volante", "Steering wheel shortcuts"),
+        tr("Um pedido, várias ações", "One request, several actions"),
+        tr("Quanto custa parar aqui", "What it costs to stop here"),
+      ],
+      decisions: [
+        [
+          tr("Mudar o mínimo", "Change as little as possible"),
+          tr(
+          "As interfaces que mudam sozinhas são muitas vezes criticadas por falta de consistência,[7] e percebe-se porquê. Com o vidro embaciado, só muda a tecla de cima. As outras duas continuam a ser da música e a de cima volta quando o vidro estiver limpo.",
+          "Interfaces that change on their own are often criticised for being inconsistent,[7] and you can see why. When the glass fogs up, only the top key changes. The other two stay on music, and the top one goes back once the glass is clear.",
+        ),
+        ],
+        [
+          tr("Dar tempo para voltar atrás", "Leave time to change your mind"),
+          tr(
+          "Podes pedir tudo de seguida: põe 21 graus, avisa a Marta, marca mesa. A temperatura muda logo. A mensagem espera seis segundos antes de seguir, para o caso de te arrependeres. A mesa só fica marcada depois de dizeres que sim ou de carregares na tecla.",
+          "You can ask for everything in one go: set it to 21 degrees, text Marta, book a table. The temperature changes right away. The message waits six seconds before it goes, in case you regret it. The table is only booked once you say yes or press the key.",
+        ),
+        ],
+        [
+          tr("Um carro calado", "A quiet car"),
+          tr(
+          "O carro só fala se falares com ele. Quando as teclas mudam, toca um aviso curto por cima da música.",
+          "The car only talks if you talk to it. When the keys change, a short chime plays over the music.",
+        ),
+        ],
+      ],
+      result: tr(
+          "Está a funcionar e abre no browser, no computador ou no telemóvel. Passou nos testes automáticos, com 35 frases e 12 tamanhos de ecrã. Ainda não foi experimentado por pessoas a conduzir. Falta repetir com elas o teste dos metros e ver se olham mesmo menos para o ecrã. Os preços, as horas e os nomes são inventados. A mensagem e a reserva também não chegam a ninguém.",
+          "It works, and it opens in the browser, on a computer or a phone. It passed automated tests with 35 sentences and 12 screen sizes. It hasn’t been tried by people who are actually driving. The metres test still has to be repeated with them, to see if they really look at the screen less. For now it only speaks Portuguese. The prices, times and names are made up, and the message and the booking don’t reach anyone.",
+        ),
+      refs: [
+        ["Vi Bilägare", tr("julho de 2026", "July 2026"), "Touchscreens in cars are moving in the wrong direction", "https://www.vibilagare.se/touchscreens-cars-are-moving-wrong-direction"],
+        ["Carscoops", tr("julho de 2026", "July 2026"), "A 50-Button Mazda Lost A Screen Distraction Test To A Four-Button Tesla", "https://www.carscoops.com/2026/07/infotainment-distraction-study/"],
+        ["Euro NCAP", "2026", "Buttons are back for basic functions, Euro NCAP confirms in testing", "https://www.euroncap.com/en/press-media/buttons-are-back-for-basic-functions-euro-ncap-confirms-in-testing/"],
+        ["BMW Group", tr("janeiro de 2025", "January 2025"), "New BMW Panoramic iDrive revolutionises vehicle operation", "https://www.press.bmwgroup.com/global/article/detail/T0447111EN"],
+        ["BMW Group", tr("janeiro de 2026", "January 2026"), "BMW Intelligent Personal Assistant expanded to include Amazon Alexa+ Technology", "https://www.press.bmwgroup.com/global/article/detail/T0454477EN"],
+        ["BMW Group", tr("julho de 2026", "July 2026"), "Holiday travel with BMW and MINI electric vehicles", "https://www.press.bmwgroup.com/global/article/detail/T0459456EN"],
+        [tr("Universidade Técnica de Munique", "Technical University of Munich"), "", "Design of Adaptive In-Vehicle Human-Machine Interfaces", "https://www.mec.ed.tum.de/en/lfe/forschung/projekte/design-of-adaptive-in-vehicle-human-machine-interfaces/"],
+      ],
+      legal: tr(
+        "BMW e o símbolo da BMW são marcas da BMW AG, usadas aqui só para situar o conceito.",
+        "BMW and the BMW symbol are trademarks of BMW AG, used here only to place the concept.",
+      ),
+      design: [
+        "UX/UI",
+        tr("Interfaces para automóvel", "Automotive HMI"),
+        tr("Interação por voz", "Voice interaction"),
+        tr("Design de som", "Sound design"),
+        tr("Protótipo interativo", "Interactive prototype"),
+        "3D",
+        tr("Telemóvel", "Mobile"),
+        tr("Uso por teclado", "Keyboard use"),
+        "Blinker",
+        "SVG",
+        "CSS",
+      ],
+      engineering: [
+        "JavaScript",
+        "WebGL",
+        "GLSL",
+        "Web Audio",
+        "Web Speech API",
+        "Python",
+        "NumPy",
+        "FFmpeg",
+        "Playwright",
+        "Claude Code",
+      ],
+    },
     {
       slug: "acerto",
       name: "Acerto",
@@ -293,8 +443,9 @@ const tags = (list) =>
   `<ul class="tags">${list.map((tag) => `<li>${tag}</li>`).join("")}</ul>`;
 const external = (href, text) =>
   `<a href="${href}" target="_blank" rel="noopener">${text} <span aria-hidden="true">↗</span></a>`;
-const caseLinks = (slug, name) =>
-  `<p class="caseLinks">${external(DEMO + slug + "/", tr("Abrir a demo", "Open the demo"))}${external(REPO + slug, tr("Ver o código", "Read the code"))}${name ? `<a href="#${slug}" aria-label="${tr("Caso de estudo", "Case study")}, ${name}">${tr("Caso de estudo", "Case study")} <span aria-hidden="true">→</span></a>` : ""}</p>`;
+/* A project with its own `demo` lives in this site and has no public repository. */
+const caseLinks = ({ slug, demo }, name) =>
+  `<p class="caseLinks">${external(demo || DEMO + slug + "/", tr("Abrir a demo", "Open the demo"))}${demo ? "" : external(REPO + slug, tr("Ver o código", "Read the code"))}${name ? `<a href="#${slug}" aria-label="${tr("Caso de estudo", "Case study")}, ${name}">${tr("Caso de estudo", "Case study")} <span aria-hidden="true">→</span></a>` : ""}</p>`;
 const madeWith = ({ design, engineering }) =>
   `<dl class="made">
     <div><dt>${tr("Design de produto", "Product design")}</dt><dd>${tags(design)}</dd></div>
@@ -304,15 +455,15 @@ const madeWith = ({ design, engineering }) =>
 function buildWork() {
   $("#cases").innerHTML = cases()
     .map(
-      (item) => `<article>
+      (item) => `<article${item.wide ? ' class="lead"' : ""}>
         <a class="caseCard ${item.slug}" href="#${item.slug}">
-          <img src="assets/work/${item.slug}.webp" width="2240" height="1720" alt="" />
-          <video src="assets/work/${item.slug}.mp4" width="1120" height="860" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          <img src="assets/work/${item.slug}.webp" width="2240" height="${item.wide ? 1068 : 1720}" alt="" />
+          <video src="assets/work/${item.slug}.mp4" width="1120" height="${item.wide ? 540 : 860}" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
           <h3>${item.name}</h3>
           ${tags(item.sectors)}
         </a>
         <p>${item.line}</p>
-        ${caseLinks(item.slug, item.name)}
+        ${caseLinks(item, item.name)}
         ${madeWith(item)}
       </article>`,
     )
@@ -354,20 +505,37 @@ function playPreview(card) {
   card.addEventListener("blur", stop);
 }
 
+/* Only BMW Volante fills in the optional parts: note, moments, chart, why, process,
+   before, refs and legal. In its texts, [1] points to the first reference. */
 function openCase(item) {
-  const { slug, name, sectors, line, overview, challenge, decisions, result } = item;
+  const { slug, name, sectors, line, note, overview, moments, chart, why, process, before, decisions, result, refs, legal, wide } = item;
   const picture = (file, alt) =>
     `<img loading="lazy" src="assets/work/${file}.webp" alt="${alt}">`;
+  const cite = (text) =>
+    text.replace(/\[(\d)\]/g, (_, n) => `<sup><a href="${refs[n - 1][3]}" target="_blank" rel="noopener" aria-label="${tr("Referência", "Reference")} ${n}">${n}</a></sup>`);
+  const list = (items) =>
+    `<dl>${items.map(([what, more]) => `<dt>${what}</dt><dd>${cite(more)}</dd>`).join("")}</dl>`;
+  const section = (title, body) => `<section><h3>${title}</h3>${body}</section>`;
+  const bars = () => {
+    const most = Math.max(...chart.rows.map(([, metres]) => metres));
+    return `<figure class="metres"><figcaption>${chart.title}</figcaption><ul>${chart.rows.map(([who, metres, average]) => `<li${average ? ' class="average"' : ""}><span>${who}</span><i style="width:${((metres / most) * 100).toFixed(1)}%"></i><b>${metres} m</b></li>`).join("")}</ul><small>${cite(chart.source)}</small></figure>`;
+  };
   dlg.classList.add("case");
-  show(`<header>${tags(sectors)}<h2>${name}</h2><p>${line}</p>${caseLinks(slug)}</header>
-    <div class="frame ${slug}">${picture(slug, tr("Ecrã principal", "Main screen") + ", " + name)}</div>
-    <section><h3>${tr("Resumo", "Overview")}</h3><p>${overview}</p></section>
-    <section><h3>${tr("Desafio", "Challenge")}</h3><p>${challenge}</p></section>
-    <section><h3>${tr("Decisões", "Decisions")}</h3><dl>${decisions.map(([what, why]) => `<dt>${what}</dt><dd>${why}</dd>`).join("")}</dl></section>
+  show(`<header>${tags(sectors)}<h2>${name}</h2><p>${line}</p>${note ? `<p class="note">${note}</p>` : ""}${caseLinks(item)}</header>
+    <div class="frame ${slug}${wide ? " cover" : ""}">${picture(slug, tr("Ecrã principal", "Main screen") + ", " + name)}</div>
+    ${section(tr("Resumo", "Overview"), `<p>${overview}</p>`)}
+    ${moments ? `<ol class="moments">${moments.map(([when, what], i) => `<li>${picture(`${slug}-k${i + 1}`, "")}<b>${when}</b><span>${what}</span></li>`).join("")}</ol>` : ""}
+    ${section(item.challengeTitle || tr("Desafio", "Challenge"), `<div><p>${cite(item.challenge)}</p>${chart ? bars() : ""}</div>`)}
+    ${why ? section(tr("Porque o fiz", "Why I made it"), `<p>${cite(why)}</p>`) : ""}
+    ${process ? section(tr("O que foi feito", "What I did"), list(process)) : ""}
+    ${before ? `<figure class="before"><div>${before.map((what, i) => `<span>${picture(`${slug}-a${i + 1}`, what)}${what}</span>`).join("")}</div><figcaption>${tr("Os primeiros ecrãs, quando ainda eram três ideias.", "The first screens, when these were still three ideas.")}</figcaption></figure>` : ""}
+    ${section(tr("Decisões", "Decisions"), list(decisions))}
     <div class="frame pair ${slug}">${picture(slug + "-2", tr("Segundo ecrã", "Second screen") + ", " + name)}${picture(slug + "-phone", tr("No telemóvel", "On a phone") + ", " + name)}</div>
-    <section><h3>${tr("Resultado", "Outcome")}</h3><p>${result}</p></section>
-    <section><h3>${tr("Como foi feito", "How it was made")}</h3>${madeWith(item)}</section>
-    ${caseLinks(slug)}`);
+    ${section(tr("Resultado", "Outcome"), `<p>${result}</p>`)}
+    ${section(tr("Como foi feito", "How it was made"), madeWith(item))}
+    ${refs ? section(tr("Referências", "References"), `<ol class="refs">${refs.map(([who, when, title, href]) => `<li><a href="${href}" target="_blank" rel="noopener">${title}</a><span>${who}${when ? `, ${when}` : ""}</span></li>`).join("")}</ol>`) : ""}
+    ${caseLinks(item)}
+    ${legal ? `<p class="note">${legal}</p>` : ""}`);
 }
 
 function openFromAddress() {
